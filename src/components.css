@@ -71,6 +71,13 @@
   :where(.mk-app, .mk-stage) ::selection {
     background: var(--mk-selection);
   }
+  /* Components size with border-box, so a 100%-wide input or button fits its panel even when the
+     host app has no global box-sizing reset. Zero specificity: any app rule still wins. */
+  :where([class^='mk-'], [class*=' mk-']),
+  :where([class^='mk-'], [class*=' mk-'])::before,
+  :where([class^='mk-'], [class*=' mk-'])::after {
+    box-sizing: border-box;
+  }
 
   /* ---------- surface ---------- */
   /* Pointer-reactive layers are declared on each element (not at the theme root) so that the
@@ -218,7 +225,7 @@
     color: var(--mk-primary-text);
     text-shadow: var(--mk-primary-text-shadow);
     background: var(--mk-sweep, none), var(--mk-spec), var(--mk-primary-texture), var(--mk-primary-bg);
-    background-blend-mode: normal;
+    background-blend-mode: normal, normal, var(--mk-primary-blend);
     border: var(--mk-primary-border);
     box-shadow: var(--mk-primary-shadow);
   }

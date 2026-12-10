@@ -63,6 +63,7 @@
     /* a sheet of construction paper */
     --mk-primary-bg: light-dark(#cf5534, #c9583a);
     --mk-primary-texture: var(--mk-tex-paper);
+    --mk-primary-blend: multiply, normal;
     --mk-primary-shadow:
       0 1px 1px rgb(0 0 0 / 0.2),
       0 4px 6px -2px rgb(120 30 10 / 0.35);
@@ -87,11 +88,13 @@
   [data-morph='paper'][data-mk-scheme='dark'] {
     --mk-surface-blend: overlay, normal;
     --mk-raised-blend: overlay, normal;
+    --mk-primary-blend: overlay, normal;
   }
   @media (prefers-color-scheme: dark) {
     [data-morph='paper']:not([data-mk-scheme='light']) {
       --mk-surface-blend: overlay, normal;
       --mk-raised-blend: overlay, normal;
+      --mk-primary-blend: overlay, normal;
     }
   }
 }

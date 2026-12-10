@@ -106,7 +106,7 @@ Every morph assigns these. Colours are written with `light-dark()`.
 | Surface | `--mk-surface-bg` `-texture` `-blend` `-border` `-shadow` `-filter` `-radius` `-outline` `-outline-offset` `-anim` `-fallback` `-spec` `-spec-size` |
 | Card | `--mk-card-bg` `-texture` `-border` `-shadow` `-radius` `-outline` `-outline-offset` |
 | Raised | `--mk-raised-bg` `-texture` `-blend` `-border` `-shadow` `-shadow-hover` `-shadow-active` `-transform-hover` `-transform-active` `-radius` `-radius-hover` `-filter` `-outline` `-outline-offset` `-text` `-text-shadow` `-anim` `-anim-hover` `-ease` `-spec` `-spec-size` |
-| Primary | `--mk-primary-bg` `-texture` `-border` `-shadow` `-shadow-hover` `-shadow-active` `-text` `-text-shadow` |
+| Primary | `--mk-primary-bg` `-texture` `-blend` `-border` `-shadow` `-shadow-hover` `-shadow-active` `-text` `-text-shadow` |
 | Inset | `--mk-inset-bg` `-texture` `-border` `-shadow` `-radius` `-filter` `-text` |
 | Toggle | `--mk-toggle-track` `-track-shadow` `-track-border` `-on` `-on-shadow` `-knob` `-knob-shadow` `-knob-radius` |
 | Light | `--mk-spec-x` `--mk-spec-y` `--mk-sweep-color` `--mk-tilt` (pointer input: `--mk-lx` `--mk-ly` per element, `--mk-px` `--mk-py` on the root) |

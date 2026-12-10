@@ -130,6 +130,7 @@
     /* primary: the one call to action */
     --mk-primary-bg: var(--mk-accent);
     --mk-primary-texture: none;
+    --mk-primary-blend: normal;
     --mk-primary-border: 1px solid transparent;
     --mk-primary-shadow: 0 6px 16px -6px color-mix(in oklab, var(--mk-accent) 70%, transparent);
     --mk-primary-shadow-hover: 0 10px 22px -8px color-mix(in oklab, var(--mk-accent) 80%, transparent);

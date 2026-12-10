@@ -87,7 +87,7 @@
     color: var(--mk-primary-text);
     text-shadow: var(--mk-primary-text-shadow);
     background: var(--mk-sweep, none), var(--mk-spec), var(--mk-primary-texture), var(--mk-primary-bg);
-    background-blend-mode: normal;
+    background-blend-mode: normal, normal, var(--mk-primary-blend);
     border: var(--mk-primary-border);
     box-shadow: var(--mk-primary-shadow);
   }
