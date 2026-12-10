@@ -1,0 +1,78 @@
+/* 15 · Organic: shapes and colours from nature.
+ * Earthy palette (sage, moss, terracotta, sand), leaf-like corners (two opposite corners round, two
+ * nearly sharp), pebble buttons whose outline gently reshapes on hover, recycled-paper grain, and a
+ * page with soft leaf and sun forms. Warm, low-contrast shadows like diffuse daylight.
+ * Dark: a forest at dusk. */
+@layer mk.morphs {
+  [data-morph='organic'] {
+    --mk-font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+    --mk-heading-weight: 650;
+    --mk-heading-tracking: 0;
+    --mk-text: light-dark(#2e3324, #eef0e2);
+    --mk-text-2: light-dark(#66705a, #b2bba1);
+    --mk-accent: light-dark(#4f7a3a, #a7cf7f);
+    --mk-accent-2: light-dark(#c8693f, #ee9a6c);
+    --mk-on-accent: light-dark(#fbf8ef, #1c2a12);
+    --mk-divider: light-dark(rgb(60 70 40 / 0.12), rgb(230 240 210 / 0.1));
+
+    --mk-page:
+      radial-gradient(38% 30% at 92% 6%, light-dark(rgb(240 190 110 / 0.45), rgb(220 150 70 / 0.18)), transparent 70%),
+      radial-gradient(50% 40% at 4% 96%, light-dark(rgb(120 150 90 / 0.4), rgb(70 110 60 / 0.35)), transparent 70%),
+      radial-gradient(30% 26% at 70% 100%, light-dark(rgb(200 110 70 / 0.25), rgb(160 80 50 / 0.2)), transparent 70%),
+      var(--mk-tex-noise),
+      light-dark(#f2ece0, #172119);
+    /* one large leaf (two opposite corners fully round) drifting in the corner */
+    --mk-page-fx:
+      linear-gradient(135deg, transparent 49.6%, light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.06)) 49.8% 50.2%, transparent 50.4%),
+      linear-gradient(135deg, light-dark(rgb(140 170 100 / 0.32), rgb(110 160 90 / 0.2)), light-dark(rgb(90 125 70 / 0.24), rgb(60 100 60 / 0.16)));
+    --mk-page-fx-inset: 52% -10% -18% 60%;
+    --mk-page-fx-radius: 0 100%;
+    --mk-page-fx-transform: rotate(-18deg);
+    --mk-page-fx-anim: mk-sway 14s ease-in-out infinite alternate;
+    --mk-radius-l: 36px 12px;
+    --mk-radius-m: 18px 8px;
+
+    --mk-surface-bg: light-dark(#fbf8f1, #213026);
+    --mk-surface-texture: var(--mk-tex-paper);
+    --mk-surface-blend: multiply, normal;
+    --mk-surface-border: 1px solid light-dark(rgb(60 70 40 / 0.08), rgb(230 240 210 / 0.06));
+    --mk-surface-shadow:
+      0 2px 4px light-dark(rgb(60 70 40 / 0.06), rgb(0 0 0 / 0.3)),
+      0 24px 44px -24px light-dark(rgb(70 80 40 / 0.35), rgb(0 0 0 / 0.65));
+    --mk-surface-radius: 38px 14px 38px 14px;
+
+    --mk-card-bg: light-dark(#f2eee2, #2a3b2f);
+    --mk-card-border: 0 solid transparent;
+    --mk-card-radius: 20px 8px 20px 8px;
+
+    --mk-raised-bg: light-dark(#e7ecda, #33473a);
+    --mk-raised-border: 1px solid light-dark(rgb(60 70 40 / 0.1), rgb(230 240 210 / 0.08));
+    --mk-raised-shadow: 0 2px 6px -2px light-dark(rgb(60 70 40 / 0.25), rgb(0 0 0 / 0.5));
+    --mk-raised-shadow-hover: 0 8px 16px -6px light-dark(rgb(60 70 40 / 0.35), rgb(0 0 0 / 0.55));
+    --mk-raised-shadow-active: inset 0 2px 5px light-dark(rgb(60 70 40 / 0.2), rgb(0 0 0 / 0.4));
+    --mk-raised-radius: 22px 16px 24px 14px / 16px 22px 14px 24px;
+    --mk-raised-radius-hover: 16px 24px 14px 22px / 22px 14px 24px 16px;
+    --mk-raised-transform-hover: translateY(-1px) rotate(-0.5deg);
+
+    --mk-primary-bg: linear-gradient(160deg, light-dark(#5f8b48, #b3d98d), light-dark(#456f33, #8fbf68));
+    --mk-primary-shadow: 0 6px 14px -6px light-dark(rgb(69 111 51 / 0.6), rgb(0 0 0 / 0.5));
+    --mk-primary-shadow-hover: 0 10px 20px -8px light-dark(rgb(69 111 51 / 0.65), rgb(0 0 0 / 0.55));
+
+    --mk-inset-bg: light-dark(#f0eadc, #1a261e);
+    --mk-inset-border: 1px solid light-dark(rgb(60 70 40 / 0.14), rgb(230 240 210 / 0.1));
+    --mk-inset-shadow: inset 0 2px 4px light-dark(rgb(60 70 40 / 0.08), rgb(0 0 0 / 0.35));
+    --mk-inset-radius: 16px 10px 16px 10px;
+
+    --mk-toggle-on: linear-gradient(160deg, #5f8b48, #456f33);
+    --mk-toggle-knob: radial-gradient(circle at 40% 35%, #fffdf6, #e9e2d0);
+    --mk-toggle-knob-radius: 55% 45% 50% 50% / 50% 55% 45% 50%;
+  }
+  [data-morph='organic'][data-mk-scheme='dark'] {
+    --mk-surface-blend: overlay, normal;
+  }
+  @media (prefers-color-scheme: dark) {
+    [data-morph='organic']:not([data-mk-scheme='light']) {
+      --mk-surface-blend: overlay, normal;
+    }
+  }
+}

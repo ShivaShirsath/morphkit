@@ -1,0 +1,84 @@
+/* 12 · Plastic: shiny, moulded, vibrant.
+ * Injection-moulded plastic reads through: a hard gloss band across the top half (a sharp edge, not a
+ * soft fade), a tight specular hotspot that follows the pointer, saturated toy colours, a darker
+ * moulded lip along the bottom (inset), and short, hard contact shadows.
+ * Light: white ABS with candy-coloured keys. Dark: glossy black piano plastic. */
+@layer mk.morphs {
+  [data-morph='plastic'] {
+    --gloss: linear-gradient(180deg, rgb(255 255 255 / 0.85) 0%, rgb(255 255 255 / 0.25) 46%, rgb(255 255 255 / 0) 47%);
+    --gloss-soft: linear-gradient(180deg, light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.12)) 0%, light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.03)) 30%, transparent 30.5%);
+    --mk-text: light-dark(#14182a, #f2f4fa);
+    --mk-text-2: light-dark(#525a72, #a2a9bd);
+    --mk-accent: light-dark(#1f6bff, #4d8bff);
+    --mk-accent-2: light-dark(#ff2d55, #ff5a7a);
+    --mk-divider: light-dark(rgb(20 24 42 / 0.08), rgb(255 255 255 / 0.08));
+    --mk-heading-weight: 850;
+
+    --mk-page:
+      radial-gradient(circle at 20% 20%, light-dark(rgb(255 45 85 / 0.12), rgb(255 45 85 / 0.12)) 0 8%, transparent 8.2%) 0 0 / 220px 220px,
+      radial-gradient(circle at 70% 60%, light-dark(rgb(31 107 255 / 0.12), rgb(31 107 255 / 0.14)) 0 6%, transparent 6.2%) 0 0 / 180px 180px,
+      radial-gradient(circle at 40% 80%, light-dark(rgb(255 196 0 / 0.16), rgb(255 196 0 / 0.1)) 0 7%, transparent 7.2%) 0 0 / 260px 260px,
+      linear-gradient(180deg, light-dark(#f4f7ff, #0b0c10), light-dark(#e8edf8, #15171d));
+    --mk-radius-l: 22px;
+    --mk-radius-m: 14px;
+
+    --mk-surface-bg: linear-gradient(180deg, light-dark(#ffffff, #1d2027), light-dark(#f0f3f9, #121418));
+    --mk-surface-texture: var(--gloss-soft);
+    --mk-surface-spec: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.14));
+    --mk-surface-spec-size: 22% 26%;
+    --mk-raised-spec: rgb(255 255 255 / 0.85);
+    --mk-raised-spec-size: 34% 46%;
+    --mk-spec-y: 0.12;
+    --mk-surface-border: 1px solid light-dark(rgb(20 24 42 / 0.08), rgb(255 255 255 / 0.06));
+    --mk-surface-shadow:
+      inset 0 2px 0 light-dark(#fff, rgb(255 255 255 / 0.1)),
+      inset 0 -4px 0 light-dark(rgb(20 24 42 / 0.06), rgb(0 0 0 / 0.5)),
+      0 2px 0 light-dark(rgb(20 24 42 / 0.06), rgb(0 0 0 / 0.5)),
+      0 16px 28px -14px light-dark(rgb(30 40 90 / 0.3), rgb(0 0 0 / 0.8));
+    --mk-surface-radius: 22px;
+
+    --mk-card-bg: linear-gradient(180deg, light-dark(#ffffff, #23262e), light-dark(#f2f4f9, #1a1c22));
+    --mk-card-texture: var(--gloss-soft);
+    --mk-card-border: 1px solid light-dark(rgb(20 24 42 / 0.07), rgb(255 255 255 / 0.06));
+    --mk-card-shadow: inset 0 -2px 0 light-dark(rgb(20 24 42 / 0.06), rgb(0 0 0 / 0.4)), 0 2px 4px -1px rgb(0 0 0 / 0.12);
+
+    --mk-raised-bg: linear-gradient(180deg, light-dark(#ffffff, #2b2f38), light-dark(#e6ebf4, #1b1e24));
+    --mk-raised-texture: var(--gloss);
+    --mk-raised-border: 1px solid light-dark(rgb(20 24 42 / 0.12), rgb(0 0 0 / 0.6));
+    --mk-raised-shadow:
+      inset 0 -2px 0 light-dark(rgb(20 24 42 / 0.1), rgb(0 0 0 / 0.45)),
+      0 3px 0 light-dark(#c6ccd9, #07080a),
+      0 6px 10px -2px light-dark(rgb(30 40 90 / 0.25), rgb(0 0 0 / 0.7));
+    --mk-raised-shadow-hover:
+      inset 0 -2px 0 light-dark(rgb(20 24 42 / 0.1), rgb(0 0 0 / 0.45)),
+      0 4px 0 light-dark(#c6ccd9, #07080a),
+      0 10px 14px -4px light-dark(rgb(30 40 90 / 0.3), rgb(0 0 0 / 0.7));
+    --mk-raised-shadow-active: inset 0 2px 3px rgb(0 0 0 / 0.2), 0 1px 0 light-dark(#c6ccd9, #07080a);
+    --mk-raised-transform-hover: translateY(-1px);
+    --mk-raised-transform-active: translateY(2px);
+    --mk-raised-radius: 14px;
+
+    --mk-primary-bg: linear-gradient(180deg, light-dark(#ff5a72, #ff6680), light-dark(#e3163c, #e61e45));
+    --mk-primary-texture: var(--gloss);
+    --mk-primary-border: 1px solid light-dark(#b10e2e, #8a0a22);
+    --mk-primary-shadow:
+      inset 0 -3px 0 rgb(120 0 20 / 0.35),
+      0 3px 0 light-dark(#a90d29, #6d0619),
+      0 8px 14px -4px rgb(227 22 60 / 0.45);
+    --mk-primary-shadow-hover:
+      inset 0 -3px 0 rgb(120 0 20 / 0.35),
+      0 4px 0 light-dark(#a90d29, #6d0619),
+      0 12px 18px -4px rgb(227 22 60 / 0.5);
+    --mk-primary-shadow-active: inset 0 2px 4px rgb(80 0 15 / 0.45), 0 1px 0 light-dark(#a90d29, #6d0619);
+    --mk-primary-text-shadow: 0 -1px 0 rgb(120 0 20 / 0.4);
+
+    --mk-inset-bg: linear-gradient(180deg, light-dark(#e6eaf2, #0a0b0e), light-dark(#f7f9fc, #17191f));
+    --mk-inset-border: 1px solid light-dark(rgb(20 24 42 / 0.14), rgb(0 0 0 / 0.7));
+    --mk-inset-shadow: inset 0 2px 3px light-dark(rgb(20 24 42 / 0.12), rgb(0 0 0 / 0.6));
+
+    --mk-toggle-on: linear-gradient(180deg, #2d7bff, #1556e0);
+    --mk-toggle-on-shadow: inset 0 2px 3px rgb(0 20 80 / 0.35);
+    --mk-toggle-knob: radial-gradient(circle at 40% 30%, #fff 0 25%, #eef1f7 60%, #d5dbe6);
+    --mk-toggle-knob-shadow: 0 2px 0 #b8c0cf, 0 3px 5px rgb(0 0 0 / 0.3);
+  }
+}

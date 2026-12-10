@@ -1,0 +1,88 @@
+/* 13 · Fabric: woven, stitched, cozy.
+ * Light: oatmeal linen with tan stitching. Dark: indigo denim with classic copper-orange thread.
+ * - woven texture (warp + weft threads + slub irregularity) and felt relief
+ * - every panel, card and button carries a dashed running stitch inset from its edge (outline with a
+ *   negative offset, so it follows the rounded corners)
+ * - buttons are sewn-on patches; inputs are quilted, padded pockets
+ * - the toggle knob is a four-hole sewing button */
+@layer mk.morphs {
+  [data-morph='fabric'] {
+    --thread: light-dark(rgb(138 100 58 / 0.65), rgb(232 150 72 / 0.85));
+    --mk-text: light-dark(#3b2f25, #eef2fb);
+    --mk-text-2: light-dark(#76665a, #a9b6cf);
+    --mk-accent: light-dark(#b5552e, #f0954a);
+    --mk-accent-2: light-dark(#3b5b8c, #9fc0ff);
+    --mk-on-accent: light-dark(#fff, #2a1606);
+    --mk-divider: light-dark(rgb(90 60 30 / 0.15), rgb(255 255 255 / 0.1));
+    --mk-font-display: 'Avenir Next Rounded', 'Nunito', 'Quicksand', var(--mk-font);
+
+    --mk-page: var(--mk-tex-weave), light-dark(#e6ddcc, #19243a);
+    --mk-radius-l: 22px;
+    --mk-radius-m: 14px;
+
+    --mk-surface-bg: light-dark(#f4ede0, #2a3b5a);
+    --mk-surface-texture: var(--mk-tex-weave), var(--mk-tex-felt);
+    --mk-surface-blend: normal, normal, normal, multiply, normal;
+    --mk-surface-border: 0 solid transparent;
+    --mk-surface-shadow:
+      inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.06)),
+      inset 0 -6px 14px light-dark(rgb(90 60 30 / 0.08), rgb(0 0 0 / 0.25)),
+      0 2px 2px light-dark(rgb(90 60 30 / 0.12), rgb(0 0 0 / 0.35)),
+      0 16px 30px -16px light-dark(rgb(90 60 30 / 0.4), rgb(0 0 0 / 0.7));
+    --mk-surface-outline: 1.5px dashed var(--thread);
+    --mk-surface-outline-offset: -8px;
+    --mk-surface-radius: 22px;
+
+    --mk-card-bg: light-dark(#f8f3e8, #33476b);
+    --mk-card-texture: var(--mk-tex-weave);
+    --mk-card-border: 0 solid transparent;
+    --mk-card-shadow: 0 1px 2px light-dark(rgb(90 60 30 / 0.15), rgb(0 0 0 / 0.35));
+    --mk-card-outline: 1.2px dashed var(--thread);
+    --mk-card-outline-offset: -5px;
+
+    --mk-raised-bg: light-dark(#efe4d0, #3a5079);
+    --mk-raised-texture: var(--mk-tex-weave);
+    --mk-raised-border: 0 solid transparent;
+    --mk-raised-shadow:
+      inset 0 1px 0 light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.08)),
+      inset 0 -3px 6px light-dark(rgb(90 60 30 / 0.12), rgb(0 0 0 / 0.25)),
+      0 2px 3px light-dark(rgb(90 60 30 / 0.2), rgb(0 0 0 / 0.4));
+    --mk-raised-shadow-hover:
+      inset 0 1px 0 light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.08)),
+      inset 0 -3px 6px light-dark(rgb(90 60 30 / 0.12), rgb(0 0 0 / 0.25)),
+      0 5px 10px -2px light-dark(rgb(90 60 30 / 0.28), rgb(0 0 0 / 0.5));
+    --mk-raised-shadow-active: inset 0 3px 8px light-dark(rgb(90 60 30 / 0.25), rgb(0 0 0 / 0.45));
+    --mk-raised-outline: 1.2px dashed var(--thread);
+    --mk-raised-outline-offset: -4px;
+    --mk-raised-radius: 12px;
+
+    /* denim patch */
+    --mk-primary-bg: light-dark(#3d5e91, #c86a2c);
+    --mk-primary-texture: var(--mk-tex-denim);
+    --mk-primary-shadow:
+      inset 0 -3px 6px rgb(0 0 0 / 0.22),
+      0 2px 3px light-dark(rgb(30 40 70 / 0.35), rgb(0 0 0 / 0.45));
+    --mk-primary-shadow-hover:
+      inset 0 -3px 6px rgb(0 0 0 / 0.22),
+      0 6px 12px -3px light-dark(rgb(30 40 70 / 0.4), rgb(0 0 0 / 0.5));
+
+    /* quilted pocket */
+    --mk-inset-bg: light-dark(#ebe1cf, #1f2d47);
+    --mk-inset-texture: var(--mk-tex-weave);
+    --mk-inset-border: 1.2px dashed light-dark(rgb(138 100 58 / 0.4), rgb(232 150 72 / 0.45));
+    --mk-inset-shadow: inset 0 3px 8px light-dark(rgb(90 60 30 / 0.2), rgb(0 0 0 / 0.45)), inset 0 -2px 4px light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.04));
+    --mk-inset-radius: 12px;
+
+    --mk-toggle-track: light-dark(#e2d6c0, #1c2940);
+    --mk-toggle-track-border: 1.2px dashed light-dark(rgb(138 100 58 / 0.45), rgb(232 150 72 / 0.5));
+    --mk-toggle-on: var(--mk-tex-denim), light-dark(#3d5e91, #c86a2c);
+    --mk-toggle-knob:
+      radial-gradient(circle at 38% 38%, light-dark(#6b4a2b, #3a2210) 0 1.3px, transparent 1.7px),
+      radial-gradient(circle at 62% 38%, light-dark(#6b4a2b, #3a2210) 0 1.3px, transparent 1.7px),
+      radial-gradient(circle at 38% 62%, light-dark(#6b4a2b, #3a2210) 0 1.3px, transparent 1.7px),
+      radial-gradient(circle at 62% 62%, light-dark(#6b4a2b, #3a2210) 0 1.3px, transparent 1.7px),
+      radial-gradient(circle, transparent 54%, rgb(0 0 0 / 0.15) 58%, transparent 64%),
+      radial-gradient(circle at 40% 35%, light-dark(#f1d7a8, #f6c98a), light-dark(#c99a5e, #c58940));
+    --mk-toggle-knob-shadow: 0 1px 2px rgb(0 0 0 / 0.4), inset 0 -1px 1px rgb(0 0 0 / 0.2);
+  }
+}
