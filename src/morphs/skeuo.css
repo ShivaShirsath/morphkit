@@ -1,0 +1,117 @@
+/* 01 · Skeuomorphism: real-world materials and details.
+ * Light: a stitched cream leather desk set with glossy, bevelled hardware buttons and letterpress text.
+ * Dark: a dark saddle-leather case with gold thread stitching and smoked-glass buttons.
+ * Realism comes from: lit leather relief (feDiffuseLighting), a dashed stitch line inset from the
+ * edge, a split-gloss button face (the hard 50% line of a moulded bevel), engraved text shadows
+ * that flip direction with the scheme (light from above), and inner rim highlights. */
+@layer mk.morphs {
+  [data-morph='skeuo'] {
+    --mk-font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    --mk-heading-weight: 700;
+    --mk-text: light-dark(#3a2e22, #f3e7d3);
+    --mk-text-2: light-dark(#7a6650, #c8b496);
+    --mk-text-shadow: 0 1px 0 light-dark(rgb(255 255 255 / 0.75), rgb(0 0 0 / 0.7));
+    --mk-accent: light-dark(#2d77e0, #f0b75a);
+    --mk-accent-2: light-dark(#b2462e, #e0703f);
+    --mk-on-accent: light-dark(#fff, #2a1a08);
+    --mk-divider: light-dark(rgb(90 60 30 / 0.18), rgb(255 220 170 / 0.12));
+
+    --mk-page:
+      radial-gradient(120% 90% at 50% 0%, light-dark(rgb(255 255 255 / 0.35), rgb(255 200 140 / 0.06)), transparent 60%),
+      var(--mk-tex-weave), light-dark(#cfc6b6, #1f1814);
+    --mk-radius-l: 14px;
+    --mk-radius-m: 10px;
+
+    --mk-surface-bg: linear-gradient(180deg, light-dark(#fbf6ec, #4d3a2c), light-dark(#ece2cf, #3a2b21));
+    --mk-surface-texture: var(--mk-tex-leather);
+    --mk-surface-blend: multiply, normal;
+    --mk-surface-border: 1px solid light-dark(rgb(80 55 25 / 0.35), rgb(0 0 0 / 0.65));
+    --mk-surface-shadow:
+      inset 0 1px 0 light-dark(rgb(255 255 255 / 0.8), rgb(255 220 170 / 0.14)),
+      inset 0 -1px 0 light-dark(rgb(80 55 25 / 0.12), rgb(0 0 0 / 0.4)),
+      0 1px 1px rgb(0 0 0 / 0.25),
+      0 3px 6px -2px rgb(0 0 0 / 0.3),
+      0 18px 32px -14px rgb(0 0 0 / 0.5);
+    --mk-surface-outline: 1.5px dashed light-dark(rgb(122 88 46 / 0.5), rgb(240 190 110 / 0.55));
+    --mk-surface-outline-offset: -7px;
+    --mk-surface-radius: 14px;
+
+    --mk-card-bg: linear-gradient(180deg, light-dark(#fffaf1, #3f2f24), light-dark(#f2e9d8, #33261d));
+    --mk-card-texture: var(--mk-tex-leather);
+    --mk-card-border: 1px solid light-dark(rgb(80 55 25 / 0.25), rgb(0 0 0 / 0.6));
+    --mk-card-shadow:
+      inset 0 1px 0 light-dark(#fff, rgb(255 220 170 / 0.1)),
+      0 1px 2px rgb(0 0 0 / 0.2);
+
+    /* moulded button: highlight → hard split at 50% → darker lower half → bounce light */
+    --mk-raised-bg: linear-gradient(
+      180deg,
+      light-dark(#ffffff, #6a6a70) 0%,
+      light-dark(#f0eee9, #4a4a50) 49%,
+      light-dark(#dedad2, #36363b) 51%,
+      light-dark(#ece9e3, #43434a) 100%
+    );
+    --mk-raised-border: 1px solid light-dark(rgb(60 45 25 / 0.42), rgb(0 0 0 / 0.8));
+    --mk-raised-shadow:
+      inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.22)),
+      inset 0 -1px 0 light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.3)),
+      0 1px 2px rgb(0 0 0 / 0.35),
+      0 1px 0 light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.05));
+    --mk-raised-shadow-hover:
+      inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.28)),
+      0 2px 4px rgb(0 0 0 / 0.35),
+      0 1px 0 light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.05));
+    --mk-raised-shadow-active:
+      inset 0 2px 5px rgb(0 0 0 / 0.38),
+      inset 0 0 0 1px rgb(0 0 0 / 0.08),
+      0 1px 0 light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.05));
+    --mk-raised-transform-hover: translate(0);
+    --mk-raised-transform-active: translateY(1px);
+    --mk-raised-radius: 9px;
+    --mk-raised-text: light-dark(#3a2e22, #f4efe6);
+    --mk-raised-text-shadow: 0 1px 0 light-dark(rgb(255 255 255 / 0.85), rgb(0 0 0 / 0.7));
+
+    --mk-primary-bg: linear-gradient(
+      180deg,
+      light-dark(#8cc4ff, #ffd98a) 0%,
+      light-dark(#3e92f5, #e8a83e) 49%,
+      light-dark(#2378e6, #d48f22) 51%,
+      light-dark(#4f9dfc, #f0b24a) 100%
+    );
+    --mk-primary-border: 1px solid light-dark(#1957b0, #8a5a10);
+    --mk-primary-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      inset 0 -1px 0 rgb(0 0 0 / 0.15),
+      0 1px 2px rgb(0 0 0 / 0.4);
+    --mk-primary-shadow-hover:
+      inset 0 1px 0 rgb(255 255 255 / 0.6),
+      0 2px 5px rgb(0 0 0 / 0.4);
+    --mk-primary-shadow-active: inset 0 2px 6px rgb(0 0 0 / 0.45);
+    --mk-primary-text: light-dark(#fff, #2b1a05);
+    --mk-primary-text-shadow: 0 -1px 0 light-dark(rgb(0 0 0 / 0.35), rgb(255 240 200 / 0.6));
+
+    /* engraved field */
+    --mk-inset-bg: linear-gradient(180deg, light-dark(#e7e1d4, #1b140f) 0%, light-dark(#fffdf8, #2a211a) 22%);
+    --mk-inset-border: 1px solid light-dark(rgb(70 50 25 / 0.4), rgb(0 0 0 / 0.85));
+    --mk-inset-shadow:
+      inset 0 2px 3px rgb(0 0 0 / 0.28),
+      0 1px 0 light-dark(rgb(255 255 255 / 0.75), rgb(255 220 170 / 0.08));
+    --mk-inset-radius: 8px;
+    --mk-inset-text: light-dark(#2a2118, #f6ead6);
+
+    --mk-toggle-on: linear-gradient(180deg, light-dark(#3d8cf0, #e0a136), light-dark(#69aaff, #f6c46a));
+    --mk-toggle-on-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35);
+    --mk-toggle-knob: radial-gradient(circle at 50% 30%, #fff, #e3e3e3 60%, #c9c9c9);
+    --mk-toggle-knob-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 1px 3px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(0 0 0 / 0.25);
+
+    --mk-gl-base: light-dark(#e9dfcd, #241a14);
+  }
+  [data-morph='skeuo'][data-mk-scheme='dark'] {
+    --mk-surface-blend: overlay, normal;
+  }
+  @media (prefers-color-scheme: dark) {
+    [data-morph='skeuo']:not([data-mk-scheme='light']) {
+      --mk-surface-blend: overlay, normal;
+    }
+  }
+}

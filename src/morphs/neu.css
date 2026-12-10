@@ -1,0 +1,84 @@
+/* 02 · Neumorphism: soft UI extruded from the background itself.
+ * Everything shares the page colour; shape comes only from a pair of shadows: a highlight up-left
+ * and a shade down-right (light source at the top left). Pressed / input states invert the pair
+ * into inset shadows. Surfaces are slightly convex (a 145° gradient across the face).
+ * Known weakness: low contrast. morphkit counters it with an accent-filled primary, a clear focus
+ * ring and darker secondary text than typical neumorphic mock-ups. */
+@layer mk.morphs {
+  [data-morph='neu'] {
+    --neu-base: light-dark(#e3e8ef, #292d34);
+    --neu-hi: light-dark(#ffffff, #353a42);
+    --neu-lo: light-dark(#a7b2c3, #1b1e23);
+    --neu-hi-soft: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.05));
+
+    --mk-text: light-dark(#334155, #e2e8f0);
+    --mk-text-2: light-dark(#5b6676, #9aa5b5);
+    --mk-accent: light-dark(#4f6ef7, #7c94ff);
+    --mk-accent-2: light-dark(#e2557f, #ff86a8);
+    --mk-divider: light-dark(rgb(163 177 198 / 0.45), rgb(0 0 0 / 0.35));
+    --mk-text-shadow: 0 1px 0 var(--neu-hi-soft);
+
+    --mk-page: var(--neu-base);
+    --mk-radius-l: 26px;
+    --mk-radius-m: 16px;
+
+    --mk-surface-bg: linear-gradient(145deg, light-dark(#eaeff6, #2c3138), light-dark(#d9dee6, #25292f));
+    --mk-surface-border: 0 solid transparent;
+    --mk-surface-shadow:
+      12px 12px 24px var(--neu-lo),
+      -12px -12px 24px var(--neu-hi);
+    --mk-surface-radius: 28px;
+
+    --mk-card-bg: var(--neu-base);
+    --mk-card-border: 0 solid transparent;
+    --mk-card-shadow:
+      5px 5px 10px var(--neu-lo),
+      -5px -5px 10px var(--neu-hi);
+
+    --mk-raised-bg: var(--neu-base);
+    --mk-raised-border: 0 solid transparent;
+    --mk-raised-shadow:
+      6px 6px 12px var(--neu-lo),
+      -6px -6px 12px var(--neu-hi);
+    --mk-raised-shadow-hover:
+      8px 8px 16px var(--neu-lo),
+      -8px -8px 16px var(--neu-hi);
+    --mk-raised-shadow-active:
+      inset 4px 4px 8px var(--neu-lo),
+      inset -4px -4px 8px var(--neu-hi);
+    --mk-raised-transform-hover: translate(0);
+    --mk-raised-transform-active: scale(0.985);
+    --mk-raised-radius: 16px;
+
+    --mk-primary-bg: linear-gradient(145deg, light-dark(#6a86ff, #8aa0ff), light-dark(#4560e8, #5d76ef));
+    --mk-primary-shadow:
+      6px 6px 12px var(--neu-lo),
+      -6px -6px 12px var(--neu-hi),
+      inset 1px 1px 1px rgb(255 255 255 / 0.3);
+    --mk-primary-shadow-hover:
+      8px 8px 16px var(--neu-lo),
+      -8px -8px 16px var(--neu-hi),
+      inset 1px 1px 1px rgb(255 255 255 / 0.3);
+    --mk-primary-shadow-active:
+      inset 4px 4px 8px rgb(0 0 30 / 0.35),
+      inset -3px -3px 8px rgb(255 255 255 / 0.18);
+
+    --mk-inset-bg: var(--neu-base);
+    --mk-inset-border: 0 solid transparent;
+    --mk-inset-shadow:
+      inset 5px 5px 10px var(--neu-lo),
+      inset -5px -5px 10px var(--neu-hi);
+    --mk-inset-radius: 14px;
+
+    --mk-toggle-on: linear-gradient(145deg, light-dark(#4560e8, #5d76ef), light-dark(#6a86ff, #8aa0ff));
+    --mk-toggle-on-shadow:
+      inset 3px 3px 6px rgb(0 0 40 / 0.35),
+      inset -2px -2px 5px rgb(255 255 255 / 0.2);
+    --mk-toggle-knob: var(--neu-base);
+    --mk-toggle-knob-shadow:
+      2px 2px 5px var(--neu-lo),
+      -1px -1px 3px var(--neu-hi);
+
+    --mk-gl-base: light-dark(#e3e8ef, #292d34);
+  }
+}

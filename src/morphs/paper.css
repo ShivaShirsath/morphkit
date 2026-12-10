@@ -1,0 +1,111 @@
+/* 05 · Paper: sheets of real paper on a desk.
+ * - fibrous relief texture (feDiffuseLighting) multiplied into an off-white stock
+ * - stacked sheets: each panel carries two offset sheets beneath it (spread-shrunk shadows)
+ * - a dog-eared top-right corner (mk.effects: a folded flap over a cut corner)
+ * - inputs are written-on lines, not boxes; buttons are paper tabs that lift and tilt slightly
+ * - serif display type like printed matter; sharp, small radii (paper is cut, not moulded) */
+@layer mk.morphs {
+  [data-morph='paper'] {
+    --paper: light-dark(#fffdf6, #34312b);
+    --paper-2: light-dark(#f5efe1, #2c2a25);
+    --paper-3: light-dark(#ece4d2, #26241f);
+    --flap: light-dark(#ece3cd, #403c34);
+    --desk: light-dark(#ddd5c4, #1c1a17);
+
+    --mk-font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --mk-heading-weight: 700;
+    --mk-heading-tracking: 0;
+    --mk-text: light-dark(#2b2620, #ece5d3);
+    --mk-text-2: light-dark(#6e6556, #b3aa95);
+    --mk-accent: light-dark(#c2462b, #f08a64);
+    --mk-accent-2: light-dark(#2d5a9e, #8fb5ee);
+    --mk-divider: light-dark(rgb(70 55 30 / 0.14), rgb(255 240 210 / 0.1));
+
+    --mk-page: var(--mk-tex-noise), var(--desk);
+    --mk-radius-l: 4px;
+    --mk-radius-m: 3px;
+
+    --mk-surface-bg: var(--paper);
+    --mk-surface-texture: var(--mk-tex-paper);
+    --mk-surface-blend: multiply, normal;
+    --mk-surface-border: 0 solid transparent;
+    --mk-surface-shadow:
+      0 1px 1px rgb(0 0 0 / 0.14),
+      0 6px 0 -3px var(--paper-2),
+      0 6px 1px -2px rgb(0 0 0 / 0.12),
+      0 12px 0 -6px var(--paper-3),
+      0 12px 1px -5px rgb(0 0 0 / 0.1),
+      0 26px 34px -18px light-dark(rgb(60 40 10 / 0.4), rgb(0 0 0 / 0.7));
+    --mk-surface-radius: 3px;
+
+    --mk-card-bg: var(--paper);
+    --mk-card-texture: var(--mk-tex-paper);
+    --mk-card-border: 0 solid transparent;
+    --mk-card-shadow:
+      0 1px 1px rgb(0 0 0 / 0.14),
+      0 3px 6px -3px rgb(0 0 0 / 0.22);
+
+    --mk-raised-bg: var(--paper);
+    --mk-raised-texture: var(--mk-tex-paper);
+    --mk-raised-blend: multiply, normal;
+    --mk-raised-border: 0 solid transparent;
+    --mk-raised-shadow:
+      0 1px 1px rgb(0 0 0 / 0.16),
+      0 3px 5px -2px rgb(0 0 0 / 0.2);
+    --mk-raised-shadow-hover:
+      0 2px 2px rgb(0 0 0 / 0.12),
+      0 10px 14px -6px rgb(0 0 0 / 0.28);
+    --mk-raised-shadow-active: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 1px rgb(0 0 0 / 0.12);
+    --mk-raised-transform-hover: translateY(-2px) rotate(-0.6deg);
+    --mk-raised-transform-active: translateY(0) rotate(0);
+    --mk-raised-radius: 3px;
+
+    /* a sheet of construction paper */
+    --mk-primary-bg: light-dark(#cf5534, #c9583a);
+    --mk-primary-texture: var(--mk-tex-paper);
+    --mk-primary-shadow:
+      0 1px 1px rgb(0 0 0 / 0.2),
+      0 4px 6px -2px rgb(120 30 10 / 0.35);
+    --mk-primary-shadow-hover:
+      0 2px 2px rgb(0 0 0 / 0.15),
+      0 12px 16px -6px rgb(120 30 10 / 0.4);
+
+    /* writing line */
+    --mk-inset-bg: light-dark(rgb(80 60 20 / 0.035), rgb(255 240 210 / 0.04));
+    --mk-inset-border: 0 solid transparent;
+    --mk-inset-shadow: inset 0 -1.5px 0 light-dark(rgb(60 45 20 / 0.45), rgb(255 240 210 / 0.35));
+    --mk-inset-radius: 2px 2px 0 0;
+
+    --mk-toggle-track: light-dark(#e8e0cd, #24221d);
+    --mk-toggle-track-shadow: inset 0 1px 2px rgb(0 0 0 / 0.2);
+    --mk-toggle-track-border: 0 solid transparent;
+    --mk-toggle-on: light-dark(#cf5534, #c9583a);
+    --mk-toggle-knob: var(--paper);
+    --mk-toggle-knob-shadow: 0 1px 1px rgb(0 0 0 / 0.2), 0 2px 4px -1px rgb(0 0 0 / 0.25);
+    --mk-toggle-knob-radius: 3px;
+  }
+  [data-morph='paper'][data-mk-scheme='dark'] {
+    --mk-surface-blend: overlay, normal;
+    --mk-raised-blend: overlay, normal;
+  }
+  @media (prefers-color-scheme: dark) {
+    [data-morph='paper']:not([data-mk-scheme='light']) {
+      --mk-surface-blend: overlay, normal;
+      --mk-raised-blend: overlay, normal;
+    }
+  }
+}
+
+/* Dog-eared corner: the top-right 24px box shows the desk (the corner is folded away) and the flap
+ * lying over the sheet, with a hairline crease shadow. Opt out with .mk-no-fold; set --desk when a
+ * sheet sits on something other than the page. */
+@layer mk.effects {
+  [data-morph='paper'] .mk-surface:not(.mk-no-fold),
+  .mk-surface[data-morph='paper']:not(.mk-no-fold) {
+    background:
+      linear-gradient(to bottom left, var(--desk) 50%, rgb(0 0 0 / 0.22) 50%, var(--flap) calc(50% + 1.5px), var(--paper-2)) top right / 24px 24px no-repeat,
+      var(--mk-surface-texture),
+      var(--mk-surface-bg);
+    background-blend-mode: normal, var(--mk-surface-blend);
+  }
+}

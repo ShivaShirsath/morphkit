@@ -1,0 +1,83 @@
+/* 04 · Claymorphism: soft, inflated pastel clay.
+ * Three shadows make the clay: a big soft drop shadow (it floats), an inner highlight up-left and an
+ * inner shade down-right (it's rounded and thick). Faces carry a faint hand-pressed relief, corners
+ * are very round, and the palette is warm pastel. Buttons squish on press. */
+@layer mk.morphs {
+  [data-morph='clay'] {
+    --mk-text: light-dark(#2b2250, #f1ecff);
+    --mk-text-2: light-dark(#6a5f9c, #b9b0de);
+    --mk-accent: light-dark(#7c5cff, #a993ff);
+    --mk-accent-2: light-dark(#ff7ab6, #ff9cc8);
+    --mk-divider: light-dark(rgb(124 92 255 / 0.12), rgb(255 255 255 / 0.08));
+
+    --mk-page:
+      radial-gradient(1200px 700px at 0% 0%, light-dark(#e9ddff, #2e2356) 0%, transparent 60%),
+      radial-gradient(900px 700px at 100% 10%, light-dark(#ffd9ec, #4a1f3c) 0%, transparent 55%),
+      radial-gradient(900px 700px at 50% 100%, light-dark(#d4f7ef, #12403a) 0%, transparent 55%),
+      light-dark(#efeafd, #1c1733);
+    --mk-radius-l: 32px;
+    --mk-radius-m: 20px;
+
+    --mk-surface-bg: light-dark(#f4f0ff, #2b2549);
+    --mk-surface-texture: var(--mk-tex-clay);
+    --mk-surface-blend: soft-light, normal;
+    --mk-surface-border: 0 solid transparent;
+    --mk-surface-shadow:
+      18px 18px 40px light-dark(rgb(124 92 255 / 0.2), rgb(0 0 0 / 0.5)),
+      inset -8px -8px 18px light-dark(rgb(124 92 255 / 0.14), rgb(0 0 0 / 0.35)),
+      inset 8px 8px 18px light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.07));
+    --mk-surface-radius: 32px;
+
+    --mk-card-bg: light-dark(#f7f4ff, #322b55);
+    --mk-card-border: 0 solid transparent;
+    --mk-card-shadow:
+      6px 6px 14px light-dark(rgb(124 92 255 / 0.16), rgb(0 0 0 / 0.4)),
+      inset -3px -3px 6px light-dark(rgb(124 92 255 / 0.1), rgb(0 0 0 / 0.25)),
+      inset 3px 3px 6px light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.06));
+
+    --mk-raised-bg: light-dark(#f3efff, #3a3263);
+    --mk-raised-border: 0 solid transparent;
+    --mk-raised-shadow:
+      8px 8px 18px light-dark(rgb(124 92 255 / 0.22), rgb(0 0 0 / 0.45)),
+      inset -4px -4px 8px light-dark(rgb(124 92 255 / 0.16), rgb(0 0 0 / 0.3)),
+      inset 4px 4px 8px light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.1));
+    --mk-raised-shadow-hover:
+      12px 12px 24px light-dark(rgb(124 92 255 / 0.26), rgb(0 0 0 / 0.5)),
+      inset -4px -4px 8px light-dark(rgb(124 92 255 / 0.16), rgb(0 0 0 / 0.3)),
+      inset 4px 4px 8px light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.1));
+    --mk-raised-shadow-active:
+      inset 5px 5px 12px light-dark(rgb(124 92 255 / 0.28), rgb(0 0 0 / 0.45)),
+      inset -4px -4px 10px light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.06));
+    --mk-raised-transform-hover: translateY(-2px);
+    --mk-raised-transform-active: scale(0.97, 0.94);
+    --mk-raised-ease: var(--mk-ease-spring);
+    --mk-raised-radius: 18px;
+
+    --mk-primary-bg: linear-gradient(145deg, light-dark(#9d82ff, #b39dff), light-dark(#6a45ff, #7c5cff));
+    --mk-primary-shadow:
+      8px 8px 18px light-dark(rgb(106 69 255 / 0.35), rgb(0 0 0 / 0.5)),
+      inset 4px 4px 8px rgb(255 255 255 / 0.35),
+      inset -4px -4px 8px rgb(60 20 160 / 0.35);
+    --mk-primary-shadow-hover:
+      12px 12px 24px light-dark(rgb(106 69 255 / 0.4), rgb(0 0 0 / 0.55)),
+      inset 4px 4px 8px rgb(255 255 255 / 0.35),
+      inset -4px -4px 8px rgb(60 20 160 / 0.35);
+    --mk-primary-shadow-active:
+      inset 5px 5px 12px rgb(40 10 140 / 0.45),
+      inset -3px -3px 8px rgb(255 255 255 / 0.25);
+
+    --mk-inset-bg: light-dark(rgb(240 235 255 / 0.9), rgb(28 23 52 / 0.9));
+    --mk-inset-border: 0 solid transparent;
+    --mk-inset-shadow:
+      inset 4px 4px 10px light-dark(rgb(124 92 255 / 0.2), rgb(0 0 0 / 0.5)),
+      inset -4px -4px 10px light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.05));
+    --mk-inset-radius: 16px;
+
+    --mk-toggle-on: linear-gradient(145deg, #9d82ff, #6a45ff);
+    --mk-toggle-on-shadow: inset 3px 3px 6px rgb(40 10 140 / 0.4), inset -2px -2px 5px rgb(255 255 255 / 0.25);
+    --mk-toggle-knob: light-dark(#fff, #f3efff);
+    --mk-toggle-knob-shadow:
+      2px 2px 5px rgb(80 50 200 / 0.35),
+      inset -2px -2px 4px rgb(124 92 255 / 0.2);
+  }
+}
