@@ -1,0 +1,6 @@
+/* morphkit · core: tokens, textures, motion and components, without any morph.
+ * Import this plus only the morph files you use (see README "Smaller bundles"). */
+@import './tokens.css';
+@import './textures.css';
+@import './motion.css';
+@import './components.css';

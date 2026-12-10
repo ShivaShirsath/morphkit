@@ -1,0 +1,1000 @@
+/*
+ * morphkit · components
+ *
+ * Every rule here only reads tokens, so all 20 morphs restyle these classes without touching them.
+ * Specificity is kept at a single class (or :where()), and everything is in @layer mk.components,
+ * so your own unlayered CSS always wins.
+ *
+ *   .mk-app / .mk-stage   page root with the morph's backdrop (fixed / contained)
+ *   .mk-surface           panel, sheet, dialog          .mk-card    item on a surface
+ *   .mk-raised            static raised chip/badge      .mk-btn     button (+ --primary --sm --lg --block --icon)
+ *   .mk-tile              big square button             .mk-chip    small pill
+ *   .mk-inset             well / recessed area          .mk-input   input, select, textarea (+ --color --code)
+ *   .mk-tabs > .mk-tab    segmented control             .mk-toggle  switch (input + __track > __thumb)
+ *   .mk-field             label + control               .mk-alert   (+ --info --success --warn --danger)
+ *   .mk-check (checkbox/radio)  .mk-range  .mk-progress (progress/meter)  .mk-details (accordion)
+ *   .mk-dialog (<dialog>)  .mk-menu + .mk-menu-item (popover)  [data-mk-tip] (tooltip)  .mk-table
+ *   .mk-fieldset .mk-code .mk-kbd .mk-link .mk-avatar .mk-list .mk-spinner .mk-skeleton .mk-scroll
+ *   .mk-heading .mk-muted .mk-divider .mk-badge .mk-bento
+ * Classless alternative: native.css styles bare HTML inside .mk-native.
+ */
+@layer mk.components {
+  /* ---------- page roots ---------- */
+  .mk-app,
+  .mk-stage {
+    position: relative;
+    isolation: isolate;
+    color: var(--mk-text);
+    font-family: var(--mk-font);
+    text-shadow: var(--mk-text-shadow);
+    -webkit-font-smoothing: antialiased;
+  }
+  .mk-app {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .mk-stage {
+    overflow: hidden;
+  }
+  .mk-app::before,
+  .mk-app::after,
+  .mk-stage::before,
+  .mk-stage::after {
+    content: '';
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .mk-stage::before,
+  .mk-stage::after {
+    position: absolute;
+  }
+  .mk-app::before,
+  .mk-stage::before {
+    inset: 0;
+    background: var(--mk-page);
+    animation: var(--mk-page-anim);
+  }
+  .mk-app::after,
+  .mk-stage::after {
+    inset: var(--mk-page-fx-inset);
+    background: var(--mk-page-fx);
+    border-radius: var(--mk-page-fx-radius);
+    mix-blend-mode: var(--mk-page-fx-blend);
+    opacity: var(--mk-page-fx-opacity);
+    filter: var(--mk-page-fx-filter);
+    transform: var(--mk-page-fx-transform);
+    -webkit-mask: var(--mk-page-fx-mask);
+    mask: var(--mk-page-fx-mask);
+    animation: var(--mk-page-fx-anim);
+  }
+  :where(.mk-app, .mk-stage) ::selection {
+    background: var(--mk-selection);
+  }
+
+  /* ---------- surface ---------- */
+  /* Pointer-reactive layers are declared on each element (not at the theme root) so that the
+     element's own --mk-lx / --mk-ly (written by interact()) and its own animated --mk-glint are the
+     ones substituted. Morphs only choose colours and sizes. */
+  .mk-surface,
+  .mk-raised,
+  .mk-btn,
+  .mk-tile,
+  .mk-chip,
+  .mk-tab:is(.is-active, [aria-selected='true'], [aria-pressed='true']) {
+    --mk-spec: radial-gradient(
+      var(--mk-spec-size) at calc(var(--mk-lx, var(--mk-spec-x)) * 100%) calc(var(--mk-ly, var(--mk-spec-y)) * 100%),
+      var(--mk-spec-color),
+      transparent 70%
+    );
+    --mk-spec-color: var(--mk-raised-spec);
+    --mk-spec-size: var(--mk-raised-spec-size);
+  }
+  .mk-surface {
+    --mk-spec-color: var(--mk-surface-spec);
+    --mk-spec-size: var(--mk-surface-spec-size);
+  }
+  .mk-btn,
+  .mk-tile,
+  .mk-chip {
+    --mk-sweep: linear-gradient(110deg, transparent 30%, var(--mk-sweep-color) 45%, transparent 60%) var(--mk-glint) 0 / 250% 100% no-repeat;
+  }
+
+  .mk-surface {
+    color: var(--mk-text);
+    background: var(--mk-spec), var(--mk-surface-texture), var(--mk-surface-bg);
+    background-blend-mode: normal, var(--mk-surface-blend);
+    border: var(--mk-surface-border);
+    border-radius: var(--mk-surface-radius);
+    box-shadow: var(--mk-surface-shadow);
+    -webkit-backdrop-filter: var(--mk-surface-filter);
+    backdrop-filter: var(--mk-surface-filter);
+    outline: var(--mk-surface-outline);
+    outline-offset: var(--mk-surface-outline-offset);
+    animation: var(--mk-surface-anim);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .mk-surface {
+      background: var(--mk-spec), var(--mk-surface-texture), var(--mk-surface-fallback);
+    }
+  }
+
+  .mk-card {
+    color: var(--mk-text);
+    background: var(--mk-card-texture), var(--mk-card-bg);
+    background-blend-mode: var(--mk-surface-blend);
+    border: var(--mk-card-border);
+    border-radius: var(--mk-card-radius);
+    box-shadow: var(--mk-card-shadow);
+    outline: var(--mk-card-outline);
+    outline-offset: var(--mk-card-outline-offset);
+  }
+
+  /* ---------- raised: buttons, tiles, chips ---------- */
+  .mk-raised,
+  .mk-btn,
+  .mk-tile,
+  .mk-chip,
+  .mk-tab:is(.is-active, [aria-selected='true'], [aria-pressed='true']) {
+    color: var(--mk-raised-text);
+    text-shadow: var(--mk-raised-text-shadow);
+    background: var(--mk-sweep, none), var(--mk-spec), var(--mk-raised-texture), var(--mk-raised-bg);
+    background-blend-mode: normal, normal, var(--mk-raised-blend);
+    border: var(--mk-raised-border);
+    border-radius: var(--mk-raised-radius);
+    box-shadow: var(--mk-raised-shadow);
+    -webkit-backdrop-filter: var(--mk-raised-filter);
+    backdrop-filter: var(--mk-raised-filter);
+    outline: var(--mk-raised-outline);
+    outline-offset: var(--mk-raised-outline-offset);
+    animation: var(--mk-raised-anim);
+  }
+  .mk-btn,
+  .mk-tile,
+  .mk-chip {
+    appearance: none;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform var(--mk-dur-slow) var(--mk-raised-ease),
+      box-shadow var(--mk-dur) var(--mk-ease),
+      border-radius var(--mk-dur-slow) var(--mk-ease-spring),
+      background-size var(--mk-dur-slow) var(--mk-ease),
+      background-position var(--mk-dur-slow) var(--mk-ease),
+      filter var(--mk-dur) var(--mk-ease),
+      color var(--mk-dur) var(--mk-ease);
+  }
+  .mk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.15;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .mk-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 8px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .mk-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 650;
+  }
+  .mk-raised {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  :is(.mk-btn, .mk-tile, .mk-chip):hover {
+    box-shadow: var(--mk-raised-shadow-hover);
+    transform: var(--mk-raised-transform-hover);
+    border-radius: var(--mk-raised-radius-hover);
+    animation: var(--mk-raised-anim-hover);
+  }
+  :is(.mk-btn, .mk-tile, .mk-chip):active {
+    box-shadow: var(--mk-raised-shadow-active);
+    transform: var(--mk-raised-transform-active);
+    transition-duration: 0.08s;
+  }
+
+  .mk-btn--primary,
+  .mk-btn--primary:hover {
+    color: var(--mk-primary-text);
+    text-shadow: var(--mk-primary-text-shadow);
+    background: var(--mk-sweep, none), var(--mk-spec), var(--mk-primary-texture), var(--mk-primary-bg);
+    background-blend-mode: normal;
+    border: var(--mk-primary-border);
+    box-shadow: var(--mk-primary-shadow);
+  }
+  .mk-btn--primary:hover {
+    box-shadow: var(--mk-primary-shadow-hover);
+  }
+  .mk-btn--primary:active {
+    box-shadow: var(--mk-primary-shadow-active);
+  }
+  .mk-btn--sm {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  .mk-btn--lg {
+    padding: 14px 24px;
+    font-size: 15.5px;
+  }
+  .mk-btn--block {
+    display: flex;
+    width: 100%;
+  }
+  .mk-btn--icon {
+    padding: 8px;
+    aspect-ratio: 1;
+  }
+  :is(.mk-btn, .mk-tile, .mk-chip):is(:disabled, .is-busy, [aria-disabled='true']) {
+    opacity: 0.55;
+    cursor: default;
+    transform: none;
+    animation: none;
+  }
+
+  /* ---------- inset: inputs, wells, tab bars ---------- */
+  .mk-inset,
+  .mk-input,
+  .mk-tabs {
+    color: var(--mk-inset-text);
+    background: var(--mk-inset-texture), var(--mk-inset-bg);
+    border: var(--mk-inset-border);
+    border-radius: var(--mk-inset-radius);
+    box-shadow: var(--mk-inset-shadow);
+    -webkit-backdrop-filter: var(--mk-inset-filter);
+    backdrop-filter: var(--mk-inset-filter);
+  }
+  .mk-input {
+    width: 100%;
+    font: inherit;
+    font-size: 14px;
+    text-shadow: none;
+    padding: 10px 14px;
+    outline: none;
+    transition:
+      box-shadow var(--mk-dur) var(--mk-ease),
+      border-color var(--mk-dur) var(--mk-ease);
+  }
+  .mk-input::placeholder {
+    color: var(--mk-text-2);
+    opacity: 0.8;
+  }
+  .mk-input:focus,
+  .mk-input:focus-visible {
+    box-shadow:
+      var(--mk-inset-shadow),
+      0 0 0 3px var(--mk-focus);
+  }
+  textarea.mk-input {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.45;
+  }
+  select.mk-input {
+    cursor: pointer;
+  }
+  select.mk-input option {
+    color: initial;
+    background: initial;
+  }
+  .mk-input--code {
+    font-family: var(--mk-font-mono);
+    font-size: 12px;
+  }
+  .mk-input--color {
+    padding: 4px;
+    height: 42px;
+    cursor: pointer;
+  }
+
+  /* ---------- tabs (segmented control) ---------- */
+  .mk-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+  }
+  .mk-tab {
+    flex: 1 0 auto;
+    appearance: none;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mk-text-2);
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: calc(var(--mk-raised-radius) - 2px);
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      color var(--mk-dur) var(--mk-ease),
+      background var(--mk-dur) var(--mk-ease),
+      box-shadow var(--mk-dur) var(--mk-ease);
+  }
+  .mk-tab:hover {
+    color: var(--mk-text);
+  }
+  .mk-tab:is(.is-active, [aria-selected='true'], [aria-pressed='true']) {
+    border-radius: calc(var(--mk-raised-radius) - 2px);
+  }
+
+  /* ---------- toggle ---------- */
+  .mk-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+  .mk-toggle > input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+  .mk-toggle__track {
+    flex-shrink: 0;
+    display: block;
+    width: 46px;
+    height: 27px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--mk-toggle-track);
+    border: var(--mk-toggle-track-border);
+    box-shadow: var(--mk-toggle-track-shadow);
+    transition:
+      background var(--mk-dur) var(--mk-ease),
+      box-shadow var(--mk-dur) var(--mk-ease);
+  }
+  .mk-toggle__thumb {
+    display: block;
+    width: 19px;
+    height: 19px;
+    border-radius: var(--mk-toggle-knob-radius);
+    background: var(--mk-toggle-knob);
+    box-shadow: var(--mk-toggle-knob-shadow);
+    transition: transform var(--mk-dur-slow) var(--mk-ease-spring);
+  }
+  .mk-toggle > input:checked + .mk-toggle__track {
+    background: var(--mk-toggle-on);
+    box-shadow: var(--mk-toggle-on-shadow);
+  }
+  .mk-toggle > input:checked + .mk-toggle__track .mk-toggle__thumb {
+    transform: translateX(19px);
+  }
+  .mk-toggle > input:focus-visible + .mk-toggle__track {
+    outline: 2px solid var(--mk-focus);
+    outline-offset: 2px;
+  }
+
+  /* ---------- field, alerts, text helpers ---------- */
+  .mk-field {
+    display: block;
+  }
+  .mk-field > span:first-child {
+    display: block;
+    margin: 0 0 6px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--mk-text-2);
+  }
+  .mk-alert {
+    --mk-tone: var(--mk-accent);
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    border-radius: var(--mk-radius-m);
+    color: color-mix(in oklab, var(--mk-tone) 70%, var(--mk-text));
+    background: color-mix(in oklab, var(--mk-tone) 13%, transparent);
+    border: 1px solid color-mix(in oklab, var(--mk-tone) 35%, transparent);
+    text-shadow: none;
+  }
+  .mk-alert--info {
+    --mk-tone: var(--mk-accent);
+    color: var(--mk-text);
+  }
+  .mk-alert--success {
+    --mk-tone: var(--mk-success);
+  }
+  .mk-alert--warn {
+    --mk-tone: var(--mk-warn);
+  }
+  .mk-alert--danger {
+    --mk-tone: var(--mk-danger);
+    font-weight: 600;
+  }
+  .mk-heading {
+    font-family: var(--mk-font-display);
+    font-weight: var(--mk-heading-weight);
+    letter-spacing: var(--mk-heading-tracking);
+    color: var(--mk-heading-color);
+    background: var(--mk-heading-fill);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .mk-muted {
+    color: var(--mk-text-2);
+  }
+  .mk-divider {
+    border: 0;
+    height: 1px;
+    background: var(--mk-divider);
+  }
+  .mk-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    border-radius: 999px;
+    color: var(--mk-accent);
+    background: var(--mk-accent-soft);
+    text-shadow: none;
+  }
+  /* ---------- bento grid helper ---------- */
+  .mk-bento {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--mk-bento-min, 180px), 1fr));
+    grid-auto-flow: dense;
+    gap: var(--mk-gap);
+  }
+  .mk-span-2 {
+    grid-column: span 2;
+  }
+  .mk-span-row-2 {
+    grid-row: span 2;
+  }
+
+  /* ---------- checkbox + radio (native inputs, fully restyled) ---------- */
+  .mk-check {
+    appearance: none;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    display: inline-grid;
+    place-content: center;
+    vertical-align: middle;
+    cursor: pointer;
+    color: var(--mk-primary-text);
+    background: var(--mk-inset-texture), var(--mk-inset-bg);
+    border: var(--mk-inset-border);
+    border-radius: min(6px, var(--mk-radius-s));
+    box-shadow: var(--mk-inset-shadow);
+    transition:
+      background var(--mk-dur) var(--mk-ease),
+      box-shadow var(--mk-dur) var(--mk-ease);
+  }
+  .mk-check[type='radio'] {
+    border-radius: 50%;
+  }
+  .mk-check::before {
+    content: '';
+    width: 11px;
+    height: 11px;
+    background: currentColor;
+    clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 8%, 38% 72%);
+    transform: scale(0);
+    transition: transform var(--mk-dur-slow) var(--mk-ease-spring);
+  }
+  .mk-check[type='radio']::before {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    clip-path: none;
+  }
+  .mk-check:checked,
+  .mk-check:indeterminate {
+    background: var(--mk-toggle-on);
+    border-color: transparent;
+    box-shadow: var(--mk-toggle-on-shadow);
+  }
+  .mk-check:checked::before {
+    transform: scale(1);
+  }
+  .mk-check:indeterminate::before {
+    clip-path: inset(40% 10%);
+    transform: scale(1);
+  }
+  .mk-check:focus-visible {
+    outline: 2px solid var(--mk-focus);
+    outline-offset: 2px;
+  }
+  .mk-check:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .mk-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+
+  /* ---------- range: track = inset, thumb = toggle knob ---------- */
+  .mk-range {
+    appearance: none;
+    width: 100%;
+    height: 22px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    accent-color: var(--mk-accent);
+  }
+  .mk-range::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--mk-toggle-track);
+    box-shadow: var(--mk-toggle-track-shadow);
+  }
+  .mk-range::-moz-range-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--mk-toggle-track);
+    box-shadow: var(--mk-toggle-track-shadow);
+  }
+  .mk-range::-moz-range-progress {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--mk-toggle-on);
+  }
+  .mk-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -6px;
+    border: 0;
+    border-radius: var(--mk-toggle-knob-radius);
+    background: var(--mk-toggle-knob);
+    box-shadow: var(--mk-toggle-knob-shadow);
+  }
+  .mk-range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border: 0;
+    border-radius: var(--mk-toggle-knob-radius);
+    background: var(--mk-toggle-knob);
+    box-shadow: var(--mk-toggle-knob-shadow);
+  }
+  .mk-range:focus-visible {
+    outline: 2px solid var(--mk-focus);
+    outline-offset: 4px;
+    border-radius: 999px;
+  }
+
+  /* ---------- progress + meter ---------- */
+  .mk-progress {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 10px;
+    border: var(--mk-toggle-track-border);
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--mk-toggle-track);
+    box-shadow: var(--mk-toggle-track-shadow);
+    color: var(--mk-accent);
+  }
+  .mk-progress::-webkit-progress-bar,
+  .mk-progress::-webkit-meter-bar {
+    background: transparent;
+    border: 0;
+  }
+  .mk-progress::-webkit-progress-value,
+  .mk-progress::-webkit-meter-optimum-value {
+    background: var(--mk-toggle-on);
+    border-radius: 999px;
+    transition: inline-size var(--mk-dur-slow) var(--mk-ease);
+  }
+  .mk-progress::-moz-progress-bar {
+    background: var(--mk-toggle-on);
+    border-radius: 999px;
+  }
+  .mk-progress::-webkit-meter-suboptimum-value {
+    background: var(--mk-warn);
+  }
+  .mk-progress::-webkit-meter-even-less-good-value {
+    background: var(--mk-danger);
+  }
+  .mk-progress:indeterminate::-webkit-progress-bar {
+    background: linear-gradient(90deg, transparent, var(--mk-accent), transparent) 0 0 / 40% 100% no-repeat;
+    animation: mk-indeterminate 1.2s var(--mk-ease) infinite;
+  }
+  .mk-progress:indeterminate::-moz-progress-bar {
+    background: transparent;
+  }
+
+  /* ---------- details / accordion ---------- */
+  .mk-details {
+    border-radius: var(--mk-card-radius);
+    background: var(--mk-card-texture), var(--mk-card-bg);
+    border: var(--mk-card-border);
+    box-shadow: var(--mk-card-shadow);
+    outline: var(--mk-card-outline);
+    outline-offset: var(--mk-card-outline-offset);
+    overflow: clip;
+  }
+  .mk-details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .mk-details > summary::-webkit-details-marker {
+    display: none;
+  }
+  .mk-details > summary::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform var(--mk-dur) var(--mk-ease);
+    opacity: 0.6;
+  }
+  .mk-details[open] > summary::after {
+    transform: rotate(225deg) translateY(-2px);
+  }
+  .mk-details > :not(summary) {
+    margin: 0;
+    padding: 0 16px 14px;
+  }
+  .mk-details > summary:focus-visible {
+    outline: 2px solid var(--mk-focus);
+    outline-offset: -2px;
+  }
+
+  /* ---------- dialog (native <dialog>) + popover menus ---------- */
+  .mk-dialog,
+  .mk-menu {
+    color: var(--mk-text);
+    background: var(--mk-surface-texture), var(--mk-surface-fallback);
+    background-blend-mode: var(--mk-surface-blend);
+    border: var(--mk-surface-border);
+    border-radius: var(--mk-surface-radius);
+    box-shadow: var(--mk-surface-shadow), 0 30px 80px -20px rgb(0 0 0 / 0.45);
+    outline: var(--mk-surface-outline);
+    outline-offset: var(--mk-surface-outline-offset);
+  }
+  .mk-dialog {
+    width: min(520px, calc(100vw - 32px));
+    padding: 22px;
+  }
+  .mk-dialog::backdrop {
+    background: rgb(10 8 24 / 0.35);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .mk-dialog[open] {
+    animation: mk-pop var(--mk-dur-slow) var(--mk-ease-spring);
+  }
+  .mk-menu {
+    min-width: 180px;
+    margin: 0;
+    padding: 6px;
+    border-radius: var(--mk-radius-m);
+  }
+  .mk-menu:popover-open {
+    animation: mk-pop var(--mk-dur) var(--mk-ease);
+  }
+  .mk-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    font: inherit;
+    font-size: 13.5px;
+    text-align: left;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: calc(var(--mk-radius-m) - 4px);
+    cursor: pointer;
+  }
+  .mk-menu-item:is(:hover, :focus-visible) {
+    background: var(--mk-accent-soft);
+    outline: none;
+  }
+
+  /* ---------- tooltip: data-mk-tip="text" on any element ---------- */
+  [data-mk-tip] {
+    position: relative;
+  }
+  [data-mk-tip]::after {
+    content: attr(data-mk-tip);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    z-index: 20;
+    width: max-content;
+    max-width: 240px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-shadow: none;
+    color: var(--mk-primary-text);
+    background: var(--mk-text);
+    border-radius: 8px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 4px);
+    transition:
+      opacity var(--mk-dur) var(--mk-ease),
+      transform var(--mk-dur) var(--mk-ease);
+  }
+  [data-mk-tip]:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition-delay: 0.35s;
+  }
+
+  /* ---------- table ---------- */
+  .mk-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13.5px;
+  }
+  .mk-table :is(th, td) {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--mk-divider);
+  }
+  .mk-table th {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--mk-text-2);
+  }
+  .mk-table tbody tr {
+    transition: background var(--mk-dur) var(--mk-ease);
+  }
+  .mk-table tbody tr:hover {
+    background: var(--mk-accent-soft);
+  }
+  .mk-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  /* ---------- fieldset, code, kbd, link, avatar, list ---------- */
+  .mk-fieldset {
+    margin: 0;
+    padding: 12px 16px 16px;
+    border: 1px solid var(--mk-divider);
+    border-radius: var(--mk-card-radius);
+  }
+  .mk-fieldset > legend {
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mk-text-2);
+  }
+  .mk-code {
+    font-family: var(--mk-font-mono);
+    font-size: 0.9em;
+    padding: 0.1em 0.4em;
+    border-radius: 6px;
+    background: var(--mk-accent-soft);
+    text-shadow: none;
+  }
+  pre.mk-code {
+    display: block;
+    padding: 12px 14px;
+    overflow: auto;
+    border-radius: var(--mk-radius-m);
+    background: var(--mk-inset-bg);
+    box-shadow: var(--mk-inset-shadow);
+  }
+  .mk-kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0.1em 0.45em;
+    font: 600 0.85em var(--mk-font-mono);
+    text-align: center;
+    text-shadow: none;
+    background: var(--mk-raised-bg);
+    border: var(--mk-raised-border);
+    border-radius: 6px;
+    box-shadow: 0 2px 0 var(--mk-divider);
+  }
+  .mk-link {
+    color: var(--mk-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, var(--mk-accent) 40%, transparent);
+  }
+  .mk-link:hover {
+    text-decoration-color: currentColor;
+  }
+  .mk-avatar {
+    flex-shrink: 0;
+    display: inline-grid;
+    place-items: center;
+    width: var(--mk-avatar, 36px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    font-size: calc(var(--mk-avatar, 36px) * 0.4);
+    font-weight: 800;
+    color: var(--mk-primary-text);
+    background: var(--mk-primary-bg);
+    box-shadow: var(--mk-raised-shadow);
+    object-fit: cover;
+  }
+  .mk-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mk-list > li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--mk-card-radius);
+    background: var(--mk-card-texture), var(--mk-card-bg);
+    border: var(--mk-card-border);
+    box-shadow: var(--mk-card-shadow);
+  }
+
+  /* ---------- loading: spinner + skeleton ---------- */
+  .mk-spinner {
+    display: inline-block;
+    width: var(--mk-spinner, 22px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 20%, var(--mk-accent));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+    animation: mk-spin 0.8s linear infinite;
+  }
+  .mk-skeleton {
+    display: block;
+    min-height: 1em;
+    border-radius: var(--mk-radius-s);
+    background: linear-gradient(90deg, var(--mk-divider) 25%, color-mix(in oklab, var(--mk-divider) 40%, transparent) 50%, var(--mk-divider) 75%) 0 0 / 300% 100%;
+    animation: mk-flow 1.4s linear infinite reverse;
+  }
+
+  /* ---------- scrollbars inside themed areas ---------- */
+  .mk-scroll,
+  :where(.mk-app) {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--mk-text-2) 45%, transparent) transparent;
+  }
+
+  /* ---------- file inputs get a real button ---------- */
+  .mk-input::file-selector-button {
+    margin-right: 10px;
+    padding: 6px 12px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--mk-raised-text);
+    background: var(--mk-raised-bg);
+    border: var(--mk-raised-border);
+    border-radius: calc(var(--mk-raised-radius) - 2px);
+    box-shadow: var(--mk-raised-shadow);
+    cursor: pointer;
+  }
+
+  /* ---------- focus ---------- */
+  :is(.mk-btn, .mk-tile, .mk-chip, .mk-tab):focus-visible {
+    outline: 2px solid var(--mk-focus);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- accessibility: motion, contrast, forced colours ---------- */
+@layer mk.effects {
+  @media (prefers-reduced-motion: reduce) {
+    .mk-app::before,
+    .mk-app::after,
+    .mk-stage::before,
+    .mk-stage::after,
+    .mk-surface,
+    .mk-raised,
+    .mk-btn,
+    .mk-tile,
+    .mk-chip,
+    .mk-spinner,
+    .mk-skeleton {
+      animation: none !important;
+    }
+    .mk-btn,
+    .mk-tile,
+    .mk-chip,
+    .mk-toggle__thumb {
+      transition-duration: 0.01ms !important;
+    }
+  }
+  @media (prefers-contrast: more) {
+    :where([data-morph]) {
+      --mk-text-2: var(--mk-text);
+      --mk-surface-filter: none;
+      --mk-surface-bg: var(--mk-surface-fallback);
+      --mk-divider: currentColor;
+    }
+    .mk-btn,
+    .mk-input,
+    .mk-surface {
+      border-color: currentColor !important;
+    }
+  }
+  @media (forced-colors: active) {
+    .mk-surface,
+    .mk-card,
+    .mk-btn,
+    .mk-tile,
+    .mk-chip,
+    .mk-input,
+    .mk-tabs,
+    .mk-toggle__track {
+      background: Canvas !important;
+      color: CanvasText !important;
+      border: 1px solid CanvasText !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+    .mk-btn--primary,
+    .mk-tab.is-active,
+    .mk-toggle > input:checked + .mk-toggle__track {
+      background: Highlight !important;
+      color: HighlightText !important;
+    }
+    .mk-app::before,
+    .mk-app::after {
+      display: none;
+    }
+  }
+  @media print {
+    .mk-app::before,
+    .mk-app::after {
+      display: none;
+    }
+    .mk-surface,
+    .mk-card {
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      background: #fff !important;
+      color: #000 !important;
+    }
+  }
+}
