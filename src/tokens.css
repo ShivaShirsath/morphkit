@@ -1,0 +1,187 @@
+/*
+ * morphkit · tokens
+ *
+ * Cascade layers (lowest → highest priority). Anything you write outside a layer beats all of them,
+ * so app CSS can always override morphkit without !important.
+ *   mk.base        defaults for every token + colour-scheme switching
+ *   mk.morphs      the 20 styles: each one only re-assigns tokens
+ *   mk.components  classes that read tokens (.mk-surface, .mk-btn, …)
+ *   mk.effects     optional extras that need a selector (fold corners, tilt, engines)
+ *
+ * Scheme: data-mk-scheme="light" | "dark" | "auto" (or absent = auto). Colours are written with
+ * light-dark(), so one declaration serves both schemes and follows the nearest data-mk-scheme.
+ */
+@layer mk.base, mk.morphs, mk.components, mk.effects;
+
+/* Animatable custom properties (holographic sweep, aurora drift, liquid wobble). */
+@property --mk-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+/* position of a light band sweeping across a face; 120% parks it off the left edge */
+@property --mk-glint {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 120%;
+}
+
+@layer mk.base {
+  :where([data-mk-scheme='light']) {
+    color-scheme: light;
+  }
+  :where([data-mk-scheme='dark']) {
+    color-scheme: dark;
+  }
+  :where([data-morph]:not([data-mk-scheme])),
+  :where([data-mk-scheme='auto']) {
+    color-scheme: light dark;
+  }
+
+  /* Defaults: a calm "flat" UI. Every [data-morph] element resets to these, so a morph nested inside
+     another one (a preview swatch, a widget) never inherits its parent's special effects. */
+  :where(:root),
+  :where([data-morph]) {
+    /* type */
+    --mk-font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --mk-font-display: var(--mk-font);
+    --mk-font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+    --mk-heading-weight: 750;
+    --mk-heading-tracking: -0.01em;
+    --mk-heading-fill: none; /* a gradient here + --mk-heading-color: transparent = gradient text */
+    --mk-heading-color: var(--mk-text);
+    --mk-text-shadow: none;
+
+    /* colour */
+    --mk-text: light-dark(#1f2330, #eef0f6);
+    --mk-text-2: light-dark(#5d6375, #a3a9ba);
+    --mk-accent: light-dark(#6d4aff, #a08cff);
+    --mk-accent-2: light-dark(#ff5fa2, #ff8cc0);
+    --mk-on-accent: #fff;
+    --mk-accent-soft: color-mix(in oklab, var(--mk-accent) 14%, transparent);
+    --mk-success: light-dark(#0f8f64, #3ddc97);
+    --mk-warn: light-dark(#a65300, #fbbf24);
+    --mk-danger: light-dark(#d4163f, #ff7a93);
+    --mk-focus: color-mix(in oklab, var(--mk-accent) 60%, transparent);
+    --mk-divider: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1));
+    --mk-selection: color-mix(in oklab, var(--mk-accent) 28%, transparent);
+
+    /* page (the .mk-app / .mk-stage backdrop: ::before = page, ::after = effect layer) */
+    --mk-page: light-dark(#f3f4f8, #121419);
+    --mk-page-anim: none;
+    --mk-page-fx: none;
+    --mk-page-fx-inset: 0;
+    --mk-page-fx-radius: 0;
+    --mk-page-fx-blend: normal;
+    --mk-page-fx-opacity: 1;
+    --mk-page-fx-filter: none;
+    --mk-page-fx-transform: none;
+    --mk-page-fx-mask: none;
+    --mk-page-fx-anim: none;
+
+    /* shape + rhythm */
+    --mk-radius-s: 10px;
+    --mk-radius-m: 14px;
+    --mk-radius-l: 22px;
+    --mk-gap: 16px;
+
+    /* surface: panels, cards, sheets, dialogs */
+    --mk-surface-bg: light-dark(#ffffff, #1b1e26);
+    --mk-surface-texture: none;
+    --mk-surface-blend: normal;
+    --mk-surface-border: 1px solid var(--mk-divider);
+    --mk-surface-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 10px 30px -14px rgb(0 0 0 / 0.22);
+    --mk-surface-filter: none;
+    --mk-surface-radius: var(--mk-radius-l);
+    --mk-surface-outline: 0 solid transparent;
+    --mk-surface-outline-offset: 0px;
+    --mk-surface-anim: none;
+    --mk-surface-fallback: var(--mk-surface-bg); /* used when backdrop-filter is unsupported */
+
+    /* card: things that sit on a surface (list rows, nested cards) */
+    --mk-card-bg: light-dark(#f6f7fa, #232733);
+    --mk-card-texture: none;
+    --mk-card-border: 1px solid var(--mk-divider);
+    --mk-card-shadow: none;
+    --mk-card-radius: var(--mk-radius-m);
+    --mk-card-outline: 0 solid transparent;
+    --mk-card-outline-offset: 0px;
+
+    /* raised: buttons, tiles, chips, active tabs */
+    --mk-raised-bg: light-dark(#ffffff, #2a2f3b);
+    --mk-raised-texture: none;
+    --mk-raised-blend: normal;
+    --mk-raised-border: 1px solid light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.12));
+    --mk-raised-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+    --mk-raised-shadow-hover: 0 4px 12px -4px rgb(0 0 0 / 0.2);
+    --mk-raised-shadow-active: inset 0 1px 3px rgb(0 0 0 / 0.15);
+    --mk-raised-transform-hover: translateY(-1px);
+    --mk-raised-transform-active: translateY(0.5px);
+    --mk-raised-radius: var(--mk-radius-m);
+    --mk-raised-radius-hover: var(--mk-raised-radius);
+    --mk-raised-filter: none;
+    --mk-raised-outline: 0 solid transparent;
+    --mk-raised-outline-offset: 0px;
+    --mk-raised-text: var(--mk-text);
+    --mk-raised-text-shadow: var(--mk-text-shadow);
+    --mk-raised-anim: none;
+    --mk-raised-anim-hover: var(--mk-raised-anim);
+
+    /* primary: the one call to action */
+    --mk-primary-bg: var(--mk-accent);
+    --mk-primary-texture: none;
+    --mk-primary-border: 1px solid transparent;
+    --mk-primary-shadow: 0 6px 16px -6px color-mix(in oklab, var(--mk-accent) 70%, transparent);
+    --mk-primary-shadow-hover: 0 10px 22px -8px color-mix(in oklab, var(--mk-accent) 80%, transparent);
+    --mk-primary-shadow-active: inset 0 2px 4px rgb(0 0 0 / 0.25);
+    --mk-primary-text: var(--mk-on-accent);
+    --mk-primary-text-shadow: none;
+
+    /* inset: inputs, wells, tracks, tab bars */
+    --mk-inset-bg: light-dark(#f3f4f8, #14171e);
+    --mk-inset-texture: none;
+    --mk-inset-border: 1px solid light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.12));
+    --mk-inset-shadow: inset 0 1px 2px rgb(0 0 0 / 0.06);
+    --mk-inset-radius: var(--mk-radius-m);
+    --mk-inset-filter: none;
+    --mk-inset-text: var(--mk-text);
+
+    /* toggle */
+    --mk-toggle-track: var(--mk-inset-bg);
+    --mk-toggle-track-shadow: var(--mk-inset-shadow);
+    --mk-toggle-track-border: var(--mk-inset-border);
+    --mk-toggle-on: var(--mk-accent);
+    --mk-toggle-on-shadow: inset 0 1px 3px rgb(0 0 0 / 0.2);
+    --mk-toggle-knob: #fff;
+    --mk-toggle-knob-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+    --mk-toggle-knob-radius: 50%;
+
+    /* light: a specular hotspot that follows the pointer over each element (needs interact()),
+       resting at --mk-spec-x/--mk-spec-y (0–1); and a glint band that sweeps across on hover when
+       --mk-raised-anim-hover is mk-glint */
+    --mk-surface-spec: transparent;
+    --mk-surface-spec-size: 60% 50%;
+    --mk-raised-spec: transparent;
+    --mk-raised-spec-size: 70% 60%;
+    --mk-spec-x: 0.3;
+    --mk-spec-y: 0.15;
+    --mk-sweep-color: transparent;
+    --mk-tilt: 0deg;
+
+    /* motion */
+    --mk-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --mk-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --mk-raised-ease: var(--mk-ease);
+    --mk-dur: 0.18s;
+    --mk-dur-slow: 0.5s;
+
+    /* engines (see liquid-glass.js): colours of the WebGL backdrop */
+    --mk-gl-base: light-dark(#efeafd, #0d0b1e);
+    --mk-gl-1: light-dark(#9e7afc, #6b45ff);
+    --mk-gl-2: light-dark(#ff73b3, #ff2e8a);
+    --mk-gl-3: light-dark(#4de6c7, #00c2a0);
+    --mk-gl-4: light-dark(#ffc25c, #ff9a1f);
+    --mk-gl-5: light-dark(#6eb8ff, #2f7bff);
+    --mk-gl-6: light-dark(#e68cfa, #c026d3);
+  }
+}
