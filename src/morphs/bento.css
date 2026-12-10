@@ -1,0 +1,74 @@
+/* 18 · Bento: a tidy grid of rounded cards, each with one job.
+ * Bento is a layout style as much as a material: flat cards (no textures, almost no shadow) with
+ * generous, uniform corner radii, roomy gaps, strong typographic hierarchy (big tight headings,
+ * quiet labels), and every card holding one idea. Cards inside .mk-bento take turns in a set of
+ * soft tints so the grid reads as a composition.
+ * Use .mk-bento + .mk-span-2 / .mk-span-row-2 for the grid; the morph sets --mk-gap to 18px. */
+@layer mk.morphs {
+  [data-morph='bento'] {
+    --mk-text: light-dark(#1d1d1f, #f5f5f7);
+    --mk-text-2: light-dark(#6e6e73, #a1a1a6);
+    --mk-accent: light-dark(#5e5ce6, #7d7aff);
+    --mk-accent-2: light-dark(#ff375f, #ff6482);
+    --mk-divider: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.08));
+    --mk-heading-weight: 750;
+    --mk-heading-tracking: -0.025em;
+    --mk-gap: 18px;
+
+    --mk-page: light-dark(#f2f2f5, #000000);
+    --mk-radius-l: 28px;
+    --mk-radius-m: 16px;
+
+    --mk-surface-bg: light-dark(#ffffff, #1c1c1e);
+    --mk-surface-border: 0 solid transparent;
+    --mk-surface-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.04)), 0 1px 2px light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.4));
+    --mk-surface-radius: 28px;
+
+    --mk-card-bg: light-dark(#f5f5f7, #2c2c2e);
+    --mk-card-border: 0 solid transparent;
+    --mk-card-radius: 20px;
+
+    --mk-raised-bg: light-dark(#f0f0f3, #2c2c2e);
+    --mk-raised-border: 0 solid transparent;
+    --mk-raised-shadow: none;
+    --mk-raised-shadow-hover: 0 0 0 1px light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08));
+    --mk-raised-shadow-active: none;
+    --mk-raised-transform-hover: translate(0);
+    --mk-raised-transform-active: scale(0.97);
+    --mk-raised-radius: 14px;
+
+    --mk-primary-bg: var(--mk-accent);
+    --mk-primary-shadow: none;
+    --mk-primary-shadow-hover: 0 6px 16px -8px var(--mk-accent);
+    --mk-primary-shadow-active: none;
+
+    --mk-inset-bg: light-dark(#f0f0f3, #2c2c2e);
+    --mk-inset-border: 1px solid transparent;
+    --mk-inset-shadow: none;
+    --mk-inset-radius: 12px;
+
+    --mk-toggle-track: light-dark(#e3e3e8, #39393d);
+    --mk-toggle-track-shadow: none;
+    --mk-toggle-track-border: 0 solid transparent;
+    --mk-toggle-on: light-dark(#34c759, #30d158);
+    --mk-toggle-on-shadow: none;
+    --mk-toggle-knob-shadow: 0 2px 4px rgb(0 0 0 / 0.2), 0 0 0 0.5px rgb(0 0 0 / 0.04);
+  }
+}
+@layer mk.effects {
+  [data-morph='bento'] .mk-bento > .mk-card:nth-child(6n + 2) {
+    background: light-dark(#eef0ff, #22223a);
+  }
+  [data-morph='bento'] .mk-bento > .mk-card:nth-child(6n + 3) {
+    background: light-dark(#fff1f3, #3a2228);
+  }
+  [data-morph='bento'] .mk-bento > .mk-card:nth-child(6n + 4) {
+    background: light-dark(#ecfbf2, #1f3327);
+  }
+  [data-morph='bento'] .mk-bento > .mk-card:nth-child(6n + 5) {
+    background: light-dark(#fff8e6, #3a3220);
+  }
+  [data-morph='bento'] .mk-bento > .mk-card:nth-child(6n) {
+    background: light-dark(#eaf6ff, #1d2c3a);
+  }
+}

@@ -1,0 +1,71 @@
+/* 19 · Blob: soft, asymmetric, constantly morphing shapes.
+ * Nothing is a rectangle: panels have uneven corner radii (eight independent values), buttons and
+ * tiles are pebbles whose outline keeps reshaping, and a giant blob breathes behind the page
+ * (border-radius keyframes on the page effect layer). Vivid, playful colours, colour-tinted shadows. */
+@layer mk.morphs {
+  [data-morph='blob'] {
+    --mk-text: light-dark(#26124a, #f7f0ff);
+    --mk-text-2: light-dark(#6a5694, #c3b3e6);
+    --mk-accent: light-dark(#ff3d8b, #ff71aa);
+    --mk-accent-2: light-dark(#7a5cff, #a28bff);
+    --mk-divider: light-dark(rgb(38 18 74 / 0.08), rgb(255 255 255 / 0.08));
+    --mk-heading-weight: 850;
+
+    --mk-page:
+      radial-gradient(30% 34% at 8% 18%, light-dark(#ffd1e6, #5a1739) 0 60%, transparent 61%),
+      radial-gradient(22% 26% at 92% 82%, light-dark(#c9f2ff, #0d4a5c) 0 60%, transparent 61%),
+      radial-gradient(16% 18% at 24% 88%, light-dark(#fff0b8, #5a4a10) 0 60%, transparent 61%),
+      light-dark(#f6f0ff, #150c2a);
+    --mk-page-fx: linear-gradient(135deg, light-dark(#c4b0ff, #4a2fb0), light-dark(#ff9fcb, #a3256a));
+    --mk-page-fx-inset: 6% -12% 38% 52%;
+    --mk-page-fx-radius: 62% 38% 46% 54% / 48% 60% 40% 52%;
+    --mk-page-fx-opacity: 0.75;
+    --mk-page-fx-filter: blur(2px);
+    --mk-page-fx-anim: mk-morph 18s ease-in-out infinite alternate;
+    --mk-radius-l: 34px 22px 38px 26px / 26px 36px 24px 40px;
+    --mk-radius-m: 18px 12px 20px 14px / 14px 20px 12px 18px;
+
+    --mk-surface-bg: light-dark(rgb(255 255 255 / 0.88), rgb(32 20 60 / 0.86));
+    --mk-surface-border: 0 solid transparent;
+    --mk-surface-shadow: 0 24px 50px -24px light-dark(rgb(122 92 255 / 0.45), rgb(0 0 0 / 0.7)), 0 0 0 1px light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.04)) inset;
+    --mk-surface-filter: blur(10px);
+    --mk-surface-radius: 42px 24px 38px 28px / 28px 40px 26px 44px;
+
+    --mk-card-bg: light-dark(#f7f2ff, #2a1b4d);
+    --mk-card-border: 0 solid transparent;
+    --mk-card-radius: 22px 14px 24px 16px / 16px 22px 14px 24px;
+
+    --mk-raised-bg: light-dark(#efe6ff, #3a2670);
+    --mk-raised-border: 0 solid transparent;
+    --mk-raised-shadow: 0 6px 14px -6px light-dark(rgb(122 92 255 / 0.45), rgb(0 0 0 / 0.6));
+    --mk-raised-shadow-hover: 0 10px 22px -8px light-dark(rgb(255 61 139 / 0.45), rgb(255 61 139 / 0.4));
+    --mk-raised-shadow-active: inset 0 3px 8px light-dark(rgb(122 92 255 / 0.25), rgb(0 0 0 / 0.4));
+    --mk-raised-radius: 58% 42% 52% 48% / 52% 58% 42% 48%;
+    --mk-raised-radius-hover: 42% 58% 46% 54% / 58% 44% 56% 42%;
+    --mk-raised-transform-hover: scale(1.04) rotate(-1deg);
+    --mk-raised-transform-active: scale(0.95);
+    --mk-raised-ease: var(--mk-ease-spring);
+    --mk-raised-anim-hover: mk-morph-sm 2.4s ease-in-out infinite alternate;
+
+    --mk-primary-bg: linear-gradient(135deg, light-dark(#ff4d8d, #ff6b9f), light-dark(#8a5cff, #a07cff));
+    --mk-primary-shadow: 0 10px 22px -8px light-dark(rgb(255 61 139 / 0.6), rgb(255 61 139 / 0.5));
+    --mk-primary-shadow-hover: 0 14px 28px -8px light-dark(rgb(138 92 255 / 0.6), rgb(138 92 255 / 0.55));
+
+    --mk-inset-bg: light-dark(#f3ecff, #1c1138);
+    --mk-inset-border: 0 solid transparent;
+    --mk-inset-shadow: inset 0 2px 6px light-dark(rgb(122 92 255 / 0.18), rgb(0 0 0 / 0.45));
+    --mk-inset-radius: 18px 12px 20px 14px / 14px 20px 12px 18px;
+
+    --mk-toggle-on: linear-gradient(135deg, #ff4d8d, #8a5cff);
+    --mk-toggle-knob-radius: 58% 42% 52% 48% / 52% 58% 42% 48%;
+  }
+}
+/* Give tiles in a grid different pebble shapes so they don't look stamped. */
+@layer mk.effects {
+  [data-morph='blob'] .mk-tile:nth-child(3n + 1) {
+    --mk-raised-radius: 46% 54% 60% 40% / 56% 42% 58% 44%;
+  }
+  [data-morph='blob'] .mk-tile:nth-child(3n + 2) {
+    --mk-raised-radius: 60% 40% 44% 56% / 42% 58% 42% 58%;
+  }
+}

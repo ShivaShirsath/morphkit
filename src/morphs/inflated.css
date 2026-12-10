@@ -1,0 +1,92 @@
+/* 20 · Inflated: puffy, pumped-up, balloon-like.
+ * Inflation is shading across the *whole* face: a broad inner shade along the bottom, a broad inner
+ * highlight along the top, and a soft glossy hotspot up-left like light on a balloon. Edges
+ * are fully rounded (pills), shadows are soft but deep, and interactions squash and stretch on a
+ * spring: buttons swell on hover and squish wider-than-tall on press. */
+@layer mk.morphs {
+  [data-morph='inflated'] {
+    --hotspot: radial-gradient(55% 45% at 30% 18%, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0) 70%);
+    --mk-text: light-dark(#3a1d4f, #fbefff);
+    --mk-text-2: light-dark(#7c5c93, #d4b8e6);
+    --mk-accent: light-dark(#a63df0, #d08cff);
+    --mk-accent-2: light-dark(#ff5c9a, #ff8cb8);
+    --mk-divider: light-dark(rgb(160 80 200 / 0.12), rgb(255 255 255 / 0.08));
+    --mk-heading-weight: 850;
+    --mk-font-display: 'Avenir Next Rounded', 'Nunito', 'Quicksand', 'Arial Rounded MT Bold', var(--mk-font);
+
+    --mk-page:
+      radial-gradient(40% 40% at 10% 10%, light-dark(#ffd6f0, #4a1d4f) 0%, transparent 70%),
+      radial-gradient(40% 40% at 90% 90%, light-dark(#d8ccff, #2b1d5c) 0%, transparent 70%),
+      light-dark(#fbf0ff, #1a1128);
+    --mk-radius-l: 36px;
+    --mk-radius-m: 22px;
+
+    --mk-surface-bg: light-dark(#fdf3ff, #2d1d44);
+    --mk-surface-texture: radial-gradient(60% 30% at 30% 6%, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0) 70%);
+    --mk-surface-border: 0 solid transparent;
+    --mk-surface-shadow:
+      inset 0 -18px 36px light-dark(rgb(160 80 200 / 0.16), rgb(0 0 0 / 0.4)),
+      inset 0 18px 36px light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.06)),
+      inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.05)),
+      0 30px 50px -24px light-dark(rgb(140 60 180 / 0.45), rgb(0 0 0 / 0.75));
+    --mk-surface-radius: 40px;
+
+    --mk-card-bg: light-dark(#fff8ff, #36244f);
+    --mk-card-border: 0 solid transparent;
+    --mk-card-radius: 24px;
+    --mk-card-shadow:
+      inset 0 -6px 12px light-dark(rgb(160 80 200 / 0.12), rgb(0 0 0 / 0.3)),
+      inset 0 6px 12px light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.05)),
+      0 8px 16px -8px light-dark(rgb(140 60 180 / 0.35), rgb(0 0 0 / 0.6));
+
+    --mk-raised-bg: light-dark(#ffe1f0, #5a2d6e);
+    --mk-raised-texture: var(--hotspot);
+    --mk-raised-border: 0 solid transparent;
+    --mk-raised-shadow:
+      inset 0 -7px 12px light-dark(rgb(200 60 130 / 0.22), rgb(0 0 0 / 0.35)),
+      inset 0 6px 10px light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.12)),
+      0 12px 20px -10px light-dark(rgb(200 60 130 / 0.5), rgb(0 0 0 / 0.65));
+    --mk-raised-shadow-hover:
+      inset 0 -7px 12px light-dark(rgb(200 60 130 / 0.22), rgb(0 0 0 / 0.35)),
+      inset 0 6px 10px light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.12)),
+      0 18px 26px -10px light-dark(rgb(200 60 130 / 0.55), rgb(0 0 0 / 0.7));
+    --mk-raised-shadow-active:
+      inset 0 -3px 8px light-dark(rgb(200 60 130 / 0.2), rgb(0 0 0 / 0.35)),
+      inset 0 4px 10px light-dark(rgb(160 40 100 / 0.25), rgb(0 0 0 / 0.4));
+    --mk-raised-transform-hover: scale(1.05);
+    --mk-raised-transform-active: scale(1.06, 0.9);
+    --mk-raised-ease: var(--mk-ease-spring);
+    --mk-raised-radius: 999px;
+
+    --mk-primary-bg: radial-gradient(120% 120% at 30% 20%, light-dark(#c77dff, #dba4ff), light-dark(#8a2be2, #9b4dff));
+    --mk-primary-texture: var(--hotspot);
+    --mk-primary-shadow:
+      inset 0 -8px 14px rgb(70 0 120 / 0.35),
+      inset 0 6px 10px rgb(255 255 255 / 0.45),
+      0 14px 24px -10px light-dark(rgb(138 43 226 / 0.6), rgb(0 0 0 / 0.65));
+    --mk-primary-shadow-hover:
+      inset 0 -8px 14px rgb(70 0 120 / 0.35),
+      inset 0 6px 10px rgb(255 255 255 / 0.45),
+      0 20px 30px -10px light-dark(rgb(138 43 226 / 0.65), rgb(0 0 0 / 0.7));
+    --mk-primary-shadow-active: inset 0 -3px 8px rgb(70 0 120 / 0.3), inset 0 4px 12px rgb(40 0 80 / 0.4);
+    --mk-primary-text-shadow: 0 1px 1px rgb(70 0 120 / 0.4);
+
+    --mk-inset-bg: light-dark(#f6e6fb, #1f1430);
+    --mk-inset-border: 0 solid transparent;
+    --mk-inset-shadow:
+      inset 0 6px 12px light-dark(rgb(140 60 180 / 0.2), rgb(0 0 0 / 0.5)),
+      inset 0 -4px 8px light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.05));
+    --mk-inset-radius: 999px;
+
+    --mk-toggle-on: radial-gradient(120% 120% at 30% 20%, #c77dff, #8a2be2);
+    --mk-toggle-on-shadow: inset 0 -4px 6px rgb(70 0 120 / 0.35), inset 0 3px 5px rgb(255 255 255 / 0.4);
+    --mk-toggle-knob: radial-gradient(circle at 35% 28%, #fff 0 20%, #f6e8ff 60%, #e2c9f2);
+    --mk-toggle-knob-shadow: inset 0 -2px 3px rgb(160 80 200 / 0.3), 0 3px 6px rgb(140 60 180 / 0.4);
+  }
+}
+/* Multi-line inputs can't be pills. */
+@layer mk.effects {
+  [data-morph='inflated'] textarea.mk-input {
+    border-radius: 22px;
+  }
+}
