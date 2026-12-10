@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- All 20 morphs side by side. Serve the package folder over HTTP (ES modules don't load from file://):
+       npx serve .        then open http://localhost:3000/examples/
+     Query options: ?scheme=light | dark | both  (default light) -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>morphkit · 20 morphs</title>
+  <link rel="stylesheet" href="../src/morphkit.css" />
+  <style>
+    /* layout only: every look comes from morphkit */
+    body { margin: 0; }
+    .demo { padding: clamp(14px, 3vw, 32px); font-size: 14px; }
+    .demo h1, .demo h3, .demo p { margin: 0; }
+    .demo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; margin-bottom: 24px; }
+    .demo-head h1 { font-size: clamp(22px, 3vw, 30px); }
+    .demo-head p { margin-top: 6px; max-width: 60ch; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+    .grid.is-both { grid-template-columns: repeat(auto-fill, minmax(min(100%, 600px), 1fr)); }
+    .pair { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; }
+    .stage { padding: 24px 16px; border-radius: 22px; box-shadow: 0 0 0 1px var(--mk-divider); }
+    .panel { display: grid; gap: 14px; padding: 18px; }
+    .panel-head { display: flex; align-items: center; gap: 12px; }
+    .panel-head h3 { font-size: 17px; }
+    .panel-head p { font-size: 12.5px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .row .mk-btn { flex: 1; }
+    .card { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; font-size: 12.5px; }
+  </style>
+</head>
+<body>
+  <div class="mk-app demo" data-morph="liquid" data-mk-scheme="light">
+    <header class="mk-surface demo-head">
+      <div>
+        <h1 class="mk-heading">20 morphs, one token contract</h1>
+        <p class="mk-muted">Every specimen uses the same markup. Only <code class="mk-code">data-morph</code> changes.</p>
+      </div>
+      <nav class="mk-tabs" aria-label="Scheme">
+        <a class="mk-tab" href="?scheme=light">Light</a>
+        <a class="mk-tab" href="?scheme=dark">Dark</a>
+        <a class="mk-tab" href="?scheme=both">Both</a>
+      </nav>
+    </header>
+    <main class="grid" id="grid"></main>
+  </div>
+
+  <!-- One specimen. The script fills in the morph name and sets data-morph / data-mk-scheme on .stage. -->
+  <template id="specimen">
+    <div class="mk-stage stage">
+      <section class="mk-surface panel">
+        <header class="panel-head">
+          <span class="mk-avatar" data-no></span>
+          <div>
+            <h3 class="mk-heading" data-name></h3>
+            <p class="mk-muted" data-tagline></p>
+          </div>
+        </header>
+        <div class="mk-tabs" role="group" aria-label="Sample tabs">
+          <button type="button" class="mk-tab" aria-pressed="true">live</button>
+          <button type="button" class="mk-tab" aria-pressed="false">chat</button>
+          <button type="button" class="mk-tab" aria-pressed="false">stats</button>
+        </div>
+        <label class="mk-field">
+          <span>Stream title</span>
+          <input class="mk-input" value="Friday night build" />
+        </label>
+        <div class="row">
+          <label class="mk-toggle">
+            <input type="checkbox" checked />
+            <span class="mk-toggle__track"><span class="mk-toggle__thumb"></span></span>
+            Live
+          </label>
+          <label class="mk-option"><input class="mk-check" type="checkbox" checked /> Chat</label>
+          <span class="mk-badge">4.2k</span>
+        </div>
+        <input class="mk-range" type="range" value="62" aria-label="Volume" />
+        <progress class="mk-progress" value="68" max="100"></progress>
+        <div class="mk-card card">
+          <span class="mk-chip">🎉 New member</span>
+          <span class="mk-muted">just now</span>
+        </div>
+        <div class="row">
+          <button type="button" class="mk-btn mk-btn--sm">Cancel</button>
+          <button type="button" class="mk-btn mk-btn--sm mk-btn--primary">Save</button>
+        </div>
+      </section>
+    </div>
+  </template>
+
+  <script type="module">
+    import { MORPHS, interact } from '../src/index.js';
+
+    const view = new URLSearchParams(location.search).get('scheme') || 'light';
+    const schemes = view === 'both' ? ['light', 'dark'] : [view];
+    const grid = document.getElementById('grid');
+    const tpl = document.getElementById('specimen');
+    grid.classList.toggle('is-both', view === 'both');
+    document.querySelectorAll('nav .mk-tab').forEach((a) => a.setAttribute('aria-pressed', a.search === `?scheme=${view}`));
+
+    for (const m of MORPHS) {
+      const pair = grid.appendChild(document.createElement('div'));
+      pair.className = 'pair';
+      for (const scheme of schemes) {
+        const node = tpl.content.firstElementChild.cloneNode(true);
+        node.dataset.morph = m.id;
+        node.dataset.mkScheme = scheme;
+        node.querySelector('[data-no]').textContent = String(m.no).padStart(2, '0');
+        node.querySelector('[data-name]').textContent = m.name;
+        node.querySelector('[data-tagline]').textContent = m.tagline;
+        pair.append(node);
+      }
+    }
+
+    // tabs behave like a segmented control
+    grid.addEventListener('click', (e) => {
+      const tab = e.target.closest('.mk-tabs .mk-tab');
+      if (!tab) return;
+      tab.parentElement.querySelectorAll('.mk-tab').forEach((t) => t.setAttribute('aria-pressed', t === tab));
+    });
+
+    // pointer-following light for the morphs that use it (metal, plastic, crystal, 3D, liquid, holo)
+    interact({ root: grid });
+  </script>
+</body>
+</html>

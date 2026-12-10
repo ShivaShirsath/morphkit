@@ -13,6 +13,8 @@ frosted glass, holographic, bento, blob or inflated with **one attribute**, in *
 </main>
 ```
 
+![The same markup rendered as Neumorphism, Glassmorphism, Paper and dark Metallic](media/hello.webp)
+
 - **Lightweight.** About 6.7 KB gzip for the core, about 1 KB per morph, 20 KB for everything. Zero dependencies; React is optional.
 - **Realistic.** Procedural textures (paper fibres, leather, wood grain, brushed metal, weave, felt), lit with
   SVG lighting filters, plus stitches, folds, screws, facets, foil and pointer-following highlights. No images to download.
@@ -24,6 +26,21 @@ frosted glass, holographic, bento, blob or inflated with **one attribute**, in *
   visible focus rings, and solid fallbacks where `backdrop-filter` is unsupported.
 
 ---
+
+## Examples
+
+Every specimen below uses identical markup. Only `data-morph` (and `data-mk-scheme`) changes.
+
+| Light | Dark |
+|---|---|
+| ![All 20 morphs in light mode](media/gallery-light.webp) | ![All 20 morphs in dark mode](media/gallery-dark.webp) |
+
+Both pages are in [`examples/`](examples/) and ship with the package:
+
+- [`examples/hello.html`](examples/hello.html): the snippet above in four morphs. Plain HTML with no JavaScript; open the file directly.
+- [`examples/index.html`](examples/index.html): the full gallery above, with pointer light. Serve the package folder over HTTP
+  (`npx serve .`), open `/examples/` and add `?scheme=dark` or `?scheme=both`. The specimen markup is a readable
+  `<template>`, so you can copy it as-is.
 
 ## Install
 

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- The README snippet, rendered in four morphs. No JavaScript, no build step: open this file directly.
+     Each .mk-stage is its own [data-morph] scope; the markup inside is identical. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>morphkit · hello</title>
+  <link rel="stylesheet" href="../src/morphkit.css" />
+  <style>
+    body { margin: 0; padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; background: #f3f1f7; }
+    .mk-stage { padding: 28px 22px; border-radius: 20px; }
+    .mk-surface { display: grid; gap: 12px; padding: 20px; }
+    .mk-surface p { margin: 0; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="mk-stage" data-morph="neu" data-mk-scheme="light">
+    <section class="mk-surface">
+      <p class="mk-heading">Neumorphism</p>
+      <input class="mk-input" placeholder="Name" />
+      <button class="mk-btn mk-btn--primary">Save</button>
+    </section>
+  </main>
+  <main class="mk-stage" data-morph="glass" data-mk-scheme="light">
+    <section class="mk-surface">
+      <p class="mk-heading">Glassmorphism</p>
+      <input class="mk-input" placeholder="Name" />
+      <button class="mk-btn mk-btn--primary">Save</button>
+    </section>
+  </main>
+  <main class="mk-stage" data-morph="paper" data-mk-scheme="light">
+    <section class="mk-surface">
+      <p class="mk-heading">Paper</p>
+      <input class="mk-input" placeholder="Name" />
+      <button class="mk-btn mk-btn--primary">Save</button>
+    </section>
+  </main>
+  <main class="mk-stage" data-morph="metal" data-mk-scheme="dark">
+    <section class="mk-surface">
+      <p class="mk-heading">Metallic · dark</p>
+      <input class="mk-input" placeholder="Name" />
+      <button class="mk-btn mk-btn--primary">Save</button>
+    </section>
+  </main>
+</body>
+</html>
