@@ -1,0 +1,95 @@
+/*
+ * morphkit · picker
+ * Styles for <MorphPicker> (morphkit/react) or the same markup by hand. Each swatch is a live,
+ * miniature render of its morph (its own data-morph + .mk-stage), so what you see is what you get.
+ *
+ * <div class="mk-picker">
+ *   <div class="mk-tabs" role="group">…scheme buttons with aria-pressed…</div>
+ *   <div class="mk-picker__grid" role="radiogroup">
+ *     <button class="mk-swatch" role="radio" aria-checked="true">
+ *       <span class="mk-stage mk-swatch__stage" data-morph="neu" data-mk-scheme="light">
+ *         <span class="mk-surface mk-swatch__panel"><span class="mk-btn mk-swatch__btn"></span>
+ *         <span class="mk-btn mk-btn--primary mk-swatch__btn"></span></span>
+ *       </span>
+ *       <span class="mk-swatch__label"><b>02</b> Neumorphism</span>
+ *     </button>
+ *   </div>
+ * </div>
+ */
+@layer mk.components {
+  .mk-picker {
+    display: grid;
+    gap: 12px;
+  }
+  .mk-picker__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--mk-swatch, 112px), 1fr));
+    gap: 10px;
+  }
+  .mk-swatch {
+    appearance: none;
+    display: grid;
+    gap: 6px;
+    padding: 4px;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    background: none;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    cursor: pointer;
+    transition:
+      border-color var(--mk-dur) var(--mk-ease),
+      transform var(--mk-dur) var(--mk-ease);
+  }
+  .mk-swatch:hover {
+    transform: translateY(-2px);
+  }
+  .mk-swatch[aria-checked='true'] {
+    border-color: var(--mk-accent);
+  }
+  .mk-swatch:focus-visible {
+    outline: 2px solid var(--mk-focus);
+    outline-offset: 2px;
+  }
+  .mk-swatch__stage {
+    display: grid;
+    place-items: center;
+    height: 74px;
+    border-radius: 12px;
+    pointer-events: none;
+    contain: strict;
+  }
+  .mk-stage.mk-swatch__stage::after {
+    animation: none;
+  }
+  .mk-swatch__panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 76%;
+    height: 50px;
+    padding: 6px;
+    outline-offset: -4px !important;
+  }
+  .mk-swatch__btn.mk-btn {
+    width: 26px;
+    height: 18px;
+    padding: 0;
+  }
+  .mk-swatch__label {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    padding: 0 4px 2px;
+    font-size: 11.5px;
+    font-weight: 650;
+    line-height: 1.2;
+  }
+  .mk-swatch__label b {
+    font-size: 10px;
+    opacity: 0.55;
+    font-variant-numeric: tabular-nums;
+  }
+}

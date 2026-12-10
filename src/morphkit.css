@@ -1,0 +1,26 @@
+/*
+ * morphkit: everything (core + all 20 morphs + picker).
+ *   import 'morphkit/css';
+ */
+@import './core.css';
+@import './morphs/skeuo.css';
+@import './morphs/neu.css';
+@import './morphs/glass.css';
+@import './morphs/clay.css';
+@import './morphs/paper.css';
+@import './morphs/liquid.css';
+@import './morphs/aurora.css';
+@import './morphs/metal.css';
+@import './morphs/3d.css';
+@import './morphs/gradient.css';
+@import './morphs/crystal.css';
+@import './morphs/plastic.css';
+@import './morphs/fabric.css';
+@import './morphs/wood.css';
+@import './morphs/organic.css';
+@import './morphs/frosted.css';
+@import './morphs/holo.css';
+@import './morphs/bento.css';
+@import './morphs/blob.css';
+@import './morphs/inflated.css';
+@import './picker.css';
