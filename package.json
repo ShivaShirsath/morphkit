@@ -1,0 +1,69 @@
+{
+  "name": "@shivashirsath/morphkit",
+  "version": "1.0.0",
+  "description": "20 material styles (skeuomorphism \u2192 inflated) behind one token contract: switch the whole UI with one attribute, in light and dark.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Shiva Shirsath",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShivaShirsath/morphkit.git"
+  },
+  "homepage": "https://github.com/ShivaShirsath/morphkit#readme",
+  "keywords": [
+    "design-system",
+    "css",
+    "theme",
+    "neumorphism",
+    "glassmorphism",
+    "claymorphism",
+    "skeuomorphism",
+    "design-tokens",
+    "light-dark"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./react": "./src/react.js",
+    "./meta": "./src/meta.js",
+    "./liquid-glass": "./src/liquid-glass.js",
+    "./css": "./src/morphkit.css",
+    "./morphkit.css": "./src/morphkit.css",
+    "./core.css": "./src/core.css",
+    "./tokens.css": "./src/tokens.css",
+    "./textures.css": "./src/textures.css",
+    "./components.css": "./src/components.css",
+    "./native.css": "./src/native.css",
+    "./motion.css": "./src/motion.css",
+    "./picker.css": "./src/picker.css",
+    "./morphs/*": "./src/morphs/*",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "src",
+    "dist",
+    "docs",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
