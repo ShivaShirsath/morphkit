@@ -1,7 +1,7 @@
 {
   "name": "@shivashirsath/morphkit",
-  "version": "1.0.0",
-  "description": "20 material styles (skeuomorphism \u2192 inflated) behind one token contract: switch the whole UI with one attribute, in light and dark.",
+  "version": "1.0.1",
+  "description": "20 material styles (skeuomorphism → inflated) behind one token contract: switch the whole UI with one attribute, in light and dark.",
   "type": "module",
   "license": "MIT",
   "author": "Shiva Shirsath",
