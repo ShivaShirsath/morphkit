@@ -1,0 +1,127 @@
+/*
+ * morphkit · motion
+ * Shared keyframes. Page effects animate transform / opacity / background-position only, so they
+ * stay on the compositor; everything is switched off under prefers-reduced-motion (components.css).
+ */
+@keyframes mk-drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(6%, 4%) rotate(14deg) scale(1.08);
+  }
+  100% {
+    transform: translate(-5%, 7%) rotate(-10deg) scale(0.95);
+  }
+}
+@keyframes mk-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+/* aurora curtains: slide sideways, sway (skew) and breathe in brightness */
+@keyframes mk-aurora {
+  0% {
+    transform: translateX(-6%) skewX(-8deg) scaleY(1);
+    opacity: 0.75;
+  }
+  35% {
+    transform: translateX(4%) skewX(6deg) scaleY(1.12);
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(-2%) skewX(-3deg) scaleY(0.94);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(7%) skewX(9deg) scaleY(1.06);
+    opacity: 1;
+  }
+}
+/* 3D grid floor scrolling toward the viewer */
+@keyframes mk-floor {
+  to {
+    background-position:
+      0 56px,
+      0 0;
+  }
+}
+@keyframes mk-shimmer {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-3%, 2%) scale(1.06);
+    opacity: 1;
+  }
+}
+/* light band across a face; --mk-glint is a registered <percentage> (tokens.css) */
+@keyframes mk-glint {
+  from {
+    --mk-glint: 120%;
+  }
+  to {
+    --mk-glint: -40%;
+  }
+}
+@keyframes mk-flow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+@keyframes mk-sway {
+  from {
+    transform: rotate(-20deg) translate(0, 0);
+  }
+  to {
+    transform: rotate(-12deg) translate(-3%, 2%);
+  }
+}
+/* a big blob breathing: radius, position and rotation all drift */
+@keyframes mk-morph {
+  0% {
+    border-radius: 62% 38% 46% 54% / 48% 60% 40% 52%;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    border-radius: 40% 60% 62% 38% / 58% 38% 62% 42%;
+    transform: translate(-4%, 3%) rotate(12deg);
+  }
+  66% {
+    border-radius: 54% 46% 36% 64% / 40% 56% 44% 60%;
+    transform: translate(3%, -2%) rotate(-8deg);
+  }
+  100% {
+    border-radius: 46% 54% 58% 42% / 62% 44% 56% 38%;
+    transform: translate(-2%, -4%) rotate(6deg);
+  }
+}
+@keyframes mk-morph-sm {
+  0% {
+    border-radius: 58% 42% 52% 48% / 52% 58% 42% 48%;
+  }
+  50% {
+    border-radius: 44% 56% 40% 60% / 60% 42% 58% 40%;
+  }
+  100% {
+    border-radius: 52% 48% 60% 40% / 42% 60% 40% 58%;
+  }
+}
+@keyframes mk-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+@keyframes mk-indeterminate {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
