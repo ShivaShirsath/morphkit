@@ -1,0 +1,85 @@
+/* 09 · 3D: strong depth and perspective.
+ * - panels are thick slabs: an 8-step solid extrusion below, then a long soft contact shadow
+ * - buttons have a visible 6px side that disappears as they are pressed all the way down
+ * - tiles, cards and buttons tilt toward the pointer in true perspective (interact() provides
+ *   --mk-lx/--mk-ly per element) and lift off the slab
+ * - the page is a vanishing-point grid floor in perspective under a horizon glow */
+@layer mk.morphs {
+  [data-morph='3d'] {
+    --side: light-dark(#b9bfdd, #0a0c1e);
+    --side-2: light-dark(#a6acd0, #06071a);
+    --mk-text: light-dark(#1b1748, #eef0ff);
+    --mk-text-2: light-dark(#575396, #a9acd9);
+    --mk-accent: light-dark(#5b4bff, #8b7dff);
+    --mk-accent-2: light-dark(#ff4f8b, #ff7aa8);
+    --mk-divider: light-dark(rgb(27 23 72 / 0.1), rgb(255 255 255 / 0.08));
+    --mk-heading-weight: 850;
+    --mk-text-shadow: 0 1px 0 light-dark(rgb(255 255 255 / 0.6), rgb(0 0 0 / 0.5));
+
+    --mk-page:
+      radial-gradient(90% 40% at 50% 62%, light-dark(rgb(140 120 255 / 0.25), rgb(110 90 255 / 0.3)), transparent 70%),
+      linear-gradient(180deg, light-dark(#f2f3ff, #0b0d24) 0%, light-dark(#e3e6fb, #12153a) 60%, light-dark(#d9ddf7, #090b20) 100%);
+    --mk-page-fx:
+      linear-gradient(light-dark(rgb(91 75 255 / 0.28), rgb(139 125 255 / 0.35)) 1.5px, transparent 1.5px) 0 0 / 56px 56px,
+      linear-gradient(90deg, light-dark(rgb(91 75 255 / 0.28), rgb(139 125 255 / 0.35)) 1.5px, transparent 1.5px) 0 0 / 56px 56px;
+    --mk-page-fx-inset: 55% -60% -40% -60%;
+    --mk-page-fx-transform: perspective(520px) rotateX(64deg);
+    --mk-page-fx-mask: linear-gradient(180deg, transparent 0%, #000 35%, #000 100%);
+    --mk-page-fx-anim: mk-floor 6s linear infinite;
+    --mk-radius-l: 20px;
+    --mk-radius-m: 12px;
+
+    --mk-surface-bg: linear-gradient(160deg, light-dark(#ffffff, #23285a), light-dark(#eef0fd, #1a1e48));
+    --mk-surface-border: 1px solid light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.08));
+    --mk-surface-shadow:
+      0 1px 0 var(--side), 0 2px 0 var(--side), 0 3px 0 var(--side), 0 4px 0 var(--side),
+      0 5px 0 var(--side-2), 0 6px 0 var(--side-2), 0 7px 0 var(--side-2), 0 8px 0 var(--side-2),
+      0 20px 26px -8px light-dark(rgb(30 20 110 / 0.35), rgb(0 0 0 / 0.7)),
+      0 46px 60px -24px light-dark(rgb(30 20 110 / 0.3), rgb(0 0 0 / 0.6));
+    --mk-surface-radius: 20px;
+
+    --mk-card-bg: light-dark(#ffffff, #262b60);
+    --mk-card-border: 1px solid light-dark(rgb(27 23 72 / 0.06), rgb(255 255 255 / 0.06));
+    --mk-card-shadow: 0 3px 0 var(--side), 0 8px 14px -6px light-dark(rgb(30 20 110 / 0.3), rgb(0 0 0 / 0.6));
+
+    --mk-raised-bg: linear-gradient(180deg, light-dark(#ffffff, #2d3370), light-dark(#f1f2fd, #252a62));
+    --mk-raised-border: 1px solid light-dark(rgb(27 23 72 / 0.08), rgb(255 255 255 / 0.08));
+    --mk-raised-shadow: 0 6px 0 var(--side), 0 10px 16px -4px light-dark(rgb(30 20 110 / 0.35), rgb(0 0 0 / 0.65));
+    --mk-raised-shadow-hover: 0 8px 0 var(--side), 0 16px 22px -6px light-dark(rgb(30 20 110 / 0.35), rgb(0 0 0 / 0.65));
+    --mk-raised-shadow-active: 0 1px 0 var(--side), 0 2px 4px light-dark(rgb(30 20 110 / 0.3), rgb(0 0 0 / 0.6));
+    --mk-raised-transform-hover: translateY(-2px);
+    --mk-tilt: 16deg;
+    --mk-raised-transform-active: translateY(5px);
+    --mk-raised-ease: var(--mk-ease);
+    --mk-raised-radius: 12px;
+
+    --mk-primary-bg: linear-gradient(180deg, light-dark(#7566ff, #9b8fff), light-dark(#5b4bff, #7a6cff));
+    --mk-primary-shadow: 0 6px 0 light-dark(#3a2dc4, #4136a8), 0 12px 18px -4px light-dark(rgb(91 75 255 / 0.5), rgb(0 0 0 / 0.65));
+    --mk-primary-shadow-hover: 0 8px 0 light-dark(#3a2dc4, #4136a8), 0 18px 24px -6px light-dark(rgb(91 75 255 / 0.55), rgb(0 0 0 / 0.65));
+    --mk-primary-shadow-active: 0 1px 0 light-dark(#3a2dc4, #4136a8), 0 2px 4px rgb(0 0 0 / 0.4);
+    --mk-primary-text-shadow: 0 1px 0 rgb(0 0 0 / 0.25);
+
+    --mk-inset-bg: light-dark(#e9ebfb, #11143a);
+    --mk-inset-border: 1px solid light-dark(rgb(27 23 72 / 0.1), rgb(255 255 255 / 0.06));
+    --mk-inset-shadow: inset 0 4px 0 light-dark(rgb(27 23 72 / 0.08), rgb(0 0 0 / 0.35)), inset 0 6px 12px light-dark(rgb(27 23 72 / 0.12), rgb(0 0 0 / 0.4));
+    --mk-inset-radius: 12px;
+
+    --mk-toggle-on: linear-gradient(180deg, #5b4bff, #7566ff);
+    --mk-toggle-on-shadow: inset 0 3px 0 rgb(0 0 0 / 0.2);
+    --mk-toggle-knob: linear-gradient(180deg, #fff, #e9ebfb);
+    --mk-toggle-knob-shadow: 0 3px 0 #a6acd0, 0 4px 6px rgb(0 0 0 / 0.3);
+  }
+}
+@layer mk.effects {
+  /* Tilt toward the pointer: declared on the element so its own --mk-lx/--mk-ly are used. */
+  [data-morph='3d'] :is(.mk-btn, .mk-tile, .mk-chip):hover {
+    transform: perspective(700px)
+      rotateX(calc((var(--mk-ly, 0.5) - 0.5) * -1 * var(--mk-tilt)))
+      rotateY(calc((var(--mk-lx, 0.5) - 0.5) * var(--mk-tilt)))
+      translateY(-2px);
+    transition-duration: 0.12s;
+  }
+  [data-morph='3d'] :is(.mk-btn, .mk-tile, .mk-chip):active {
+    transform: translateY(5px);
+  }
+}

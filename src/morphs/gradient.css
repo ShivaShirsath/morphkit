@@ -1,0 +1,62 @@
+/* 10 · Gradient: smooth, vivid colour transitions.
+ * - a slowly moving mesh gradient page (four colour fields drifting over each other)
+ * - surfaces are clean with a gradient border (padding-box fill over a border-box gradient)
+ * - the primary is a multi-stop gradient that slides on hover, with a matching coloured glow
+ * - headings use gradient text */
+@layer mk.morphs {
+  [data-morph='gradient'] {
+    --g1: light-dark(#ff5fa8, #ff4f9a);
+    --g2: light-dark(#7a5cff, #8c6cff);
+    --g3: light-dark(#2ec5ff, #22b8ff);
+    --g4: light-dark(#ffb84d, #ffa43a);
+    --fill: light-dark(rgb(255 255 255 / 0.9), rgb(20 18 42 / 0.88));
+    --mk-text: light-dark(#1e1a3a, #f4f2ff);
+    --mk-text-2: light-dark(#5a5580, #b8b3dc);
+    --mk-accent: light-dark(#6c4dff, #9d85ff);
+    --mk-accent-2: var(--g1);
+    --mk-divider: light-dark(rgb(30 26 58 / 0.08), rgb(255 255 255 / 0.08));
+    --mk-heading-fill: linear-gradient(100deg, var(--g1), var(--g2) 45%, var(--g3));
+    --mk-heading-color: transparent;
+
+    --mk-page:
+      radial-gradient(60% 60% at 0% 0%, light-dark(rgb(255 95 168 / 0.45), rgb(255 79 154 / 0.35)), transparent 70%),
+      radial-gradient(55% 55% at 100% 0%, light-dark(rgb(122 92 255 / 0.45), rgb(140 108 255 / 0.4)), transparent 70%),
+      radial-gradient(60% 60% at 100% 100%, light-dark(rgb(46 197 255 / 0.4), rgb(34 184 255 / 0.3)), transparent 70%),
+      radial-gradient(55% 55% at 0% 100%, light-dark(rgb(255 184 77 / 0.4), rgb(255 164 58 / 0.3)), transparent 70%),
+      light-dark(#fbf9ff, #0e0c1f);
+    --mk-page-fx: conic-gradient(from var(--mk-angle) at 50% 50%, var(--g1), var(--g2), var(--g3), var(--g4), var(--g1));
+    --mk-page-fx-inset: 15% 20%;
+    --mk-page-fx-radius: 50%;
+    --mk-page-fx-opacity: 0.32;
+    --mk-page-fx-filter: blur(90px);
+    --mk-page-fx-anim: mk-spin 30s linear infinite;
+
+    --mk-surface-bg: linear-gradient(var(--fill), var(--fill)) padding-box, linear-gradient(135deg, var(--g1), var(--g2) 40%, var(--g3) 75%, var(--g4)) border-box;
+    --mk-surface-border: 1.5px solid transparent;
+    --mk-surface-shadow: 0 20px 50px -24px light-dark(rgb(122 92 255 / 0.4), rgb(0 0 0 / 0.6));
+    --mk-surface-filter: blur(16px) saturate(140%);
+    --mk-surface-radius: 24px;
+    --mk-surface-fallback: linear-gradient(light-dark(#fff, #14122a), light-dark(#fff, #14122a)) padding-box, linear-gradient(135deg, var(--g1), var(--g2), var(--g3)) border-box;
+
+    --mk-card-bg: linear-gradient(135deg, light-dark(rgb(255 95 168 / 0.07), rgb(255 95 168 / 0.1)), light-dark(rgb(46 197 255 / 0.07), rgb(46 197 255 / 0.08)));
+    --mk-card-border: 1px solid light-dark(rgb(122 92 255 / 0.14), rgb(255 255 255 / 0.08));
+
+    --mk-raised-bg: linear-gradient(var(--fill), var(--fill)) padding-box, linear-gradient(135deg, var(--g1), var(--g2), var(--g3)) border-box;
+    --mk-raised-border: 1.5px solid transparent;
+    --mk-raised-shadow: 0 2px 8px -2px light-dark(rgb(122 92 255 / 0.25), rgb(0 0 0 / 0.5));
+    --mk-raised-shadow-hover: 0 8px 20px -6px light-dark(rgb(122 92 255 / 0.45), rgb(122 92 255 / 0.5));
+    --mk-raised-radius: 14px;
+
+    --mk-primary-bg: linear-gradient(100deg, var(--g1), var(--g2) 35%, var(--g3) 70%, var(--g1)) 0 50% / 200% 100%;
+    --mk-raised-anim-hover: mk-flow 2.4s ease-in-out infinite alternate;
+    --mk-sweep-color: rgb(255 255 255 / 0.35);
+    --mk-primary-shadow: 0 10px 24px -8px light-dark(rgb(122 92 255 / 0.6), rgb(140 108 255 / 0.6));
+    --mk-primary-shadow-hover: 0 14px 32px -8px light-dark(rgb(255 95 168 / 0.6), rgb(255 79 154 / 0.6));
+
+    --mk-inset-bg: light-dark(rgb(255 255 255 / 0.75), rgb(0 0 0 / 0.25));
+    --mk-inset-border: 1px solid light-dark(rgb(122 92 255 / 0.2), rgb(255 255 255 / 0.1));
+    --mk-inset-shadow: inset 0 1px 2px light-dark(rgb(30 26 58 / 0.06), rgb(0 0 0 / 0.3));
+
+    --mk-toggle-on: linear-gradient(100deg, var(--g1), var(--g2));
+  }
+}

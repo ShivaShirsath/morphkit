@@ -1,0 +1,137 @@
+/* 06 · Liquid: fluid glass that bends light, with springy, gel-like motion.
+ * Best with the optional WebGL engine (morphkit/liquid-glass): real refraction, a lensing bevel at
+ * the rim, chromatic dispersion and a specular rim that follows the pointer. Elements marked
+ * data-glass become transparent and the engine paints their glass into a child canvas.
+ * Without the engine (or without WebGL) the CSS below draws a convincing fallback: low blur, strong
+ * vibrancy, a double rim (bright lit edge + faint opposite edge), capsule buttons that swell on hover
+ * and squish on press with an overshooting spring, and drifting liquid blobs behind. */
+@layer mk.morphs {
+  [data-morph='liquid'] {
+    --mk-text: light-dark(#221a48, #f3f0ff);
+    --mk-text-2: light-dark(#5e5590, #bdb6e3);
+    --mk-accent: light-dark(#6f4cff, #a48dff);
+    --mk-accent-2: light-dark(#ff5aa8, #ff8cc4);
+    --mk-divider: light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.12));
+
+    --mk-page:
+      radial-gradient(55% 45% at 18% 12%, light-dark(#a98bfc, #5530d8) 0%, transparent 70%),
+      radial-gradient(50% 45% at 88% 90%, light-dark(#ff86bf, #c0177a) 0%, transparent 70%),
+      radial-gradient(45% 40% at 6% 62%, light-dark(#6ee8cd, #068f78) 0%, transparent 70%),
+      radial-gradient(40% 38% at 96% 8%, light-dark(#ffc76b, #c06a00) 0%, transparent 70%),
+      radial-gradient(42% 40% at 44% 98%, light-dark(#7cc0ff, #1d5fd8) 0%, transparent 70%),
+      light-dark(#efeafd, #0d0b1e);
+    --mk-page-fx:
+      radial-gradient(closest-side at 35% 35%, light-dark(rgb(160 120 255 / 0.65), rgb(120 80 255 / 0.55)), transparent),
+      radial-gradient(closest-side at 65% 65%, light-dark(rgb(255 120 190 / 0.5), rgb(255 60 160 / 0.4)), transparent);
+    --mk-page-fx-inset: -15%;
+    --mk-page-fx-filter: blur(50px) saturate(130%);
+    --mk-page-fx-anim: mk-drift 22s ease-in-out infinite alternate;
+
+    --mk-surface-bg: light-dark(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
+    --mk-surface-spec: rgb(255 255 255 / 0.2);
+    --mk-surface-spec-size: 140% 90%;
+    --mk-raised-spec: rgb(255 255 255 / 0.35);
+    --mk-spec-y: 0;
+    --mk-surface-border: 1px solid transparent;
+    --mk-surface-shadow:
+      inset 1.5px 1.5px 0 light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.32)),
+      inset -1px -1px 0 light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.1)),
+      inset 0 0 22px light-dark(rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.04)),
+      0 12px 40px light-dark(rgb(76 52 160 / 0.14), rgb(0 0 0 / 0.45));
+    --mk-surface-filter: blur(7px) saturate(175%) brightness(1.04);
+    --mk-surface-radius: 26px;
+    --mk-surface-fallback: light-dark(rgb(255 255 255 / 0.78), rgb(26 20 52 / 0.9));
+
+    --mk-card-bg: light-dark(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.07));
+    --mk-card-border: 1px solid light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.12));
+    --mk-card-radius: 18px;
+
+    --mk-raised-bg: light-dark(rgb(255 255 255 / 0.36), rgb(255 255 255 / 0.1));
+    --mk-raised-texture: radial-gradient(120% 120% at 30% 0%, rgb(255 255 255 / 0.45), transparent 60%);
+    --mk-raised-border: 1px solid transparent;
+    --mk-raised-shadow:
+      inset 1.5px 1.5px 0 rgb(255 255 255 / 0.8),
+      inset -1px -1px 0 rgb(255 255 255 / 0.3),
+      0 6px 18px light-dark(rgb(76 52 160 / 0.16), rgb(0 0 0 / 0.4));
+    --mk-raised-shadow-hover:
+      inset 1.5px 1.5px 0 rgb(255 255 255 / 0.9),
+      inset -1px -1px 0 rgb(255 255 255 / 0.35),
+      0 10px 26px light-dark(rgb(76 52 160 / 0.22), rgb(0 0 0 / 0.5));
+    --mk-raised-shadow-active:
+      inset 0 2px 8px light-dark(rgb(76 52 160 / 0.2), rgb(0 0 0 / 0.45)),
+      inset 1px 1px 0 rgb(255 255 255 / 0.6);
+    --mk-raised-transform-hover: scale(1.05);
+    --mk-raised-transform-active: scale(0.95);
+    --mk-raised-ease: var(--mk-ease-spring);
+    --mk-raised-radius: 999px;
+    --mk-raised-filter: blur(6px) saturate(170%);
+
+    --mk-primary-bg: linear-gradient(160deg, light-dark(rgb(140 105 255 / 0.85), rgb(150 115 255 / 0.8)), light-dark(rgb(110 70 255 / 0.85), rgb(100 60 240 / 0.8)));
+    --mk-primary-border: 1px solid transparent;
+    --mk-primary-shadow:
+      inset 1.5px 1.5px 0 rgb(255 255 255 / 0.65),
+      inset -1px -1px 0 rgb(255 255 255 / 0.2),
+      0 8px 24px -6px rgb(111 76 255 / 0.55);
+    --mk-primary-shadow-hover:
+      inset 1.5px 1.5px 0 rgb(255 255 255 / 0.75),
+      inset -1px -1px 0 rgb(255 255 255 / 0.25),
+      0 12px 30px -6px rgb(111 76 255 / 0.65);
+
+    --mk-inset-bg: light-dark(rgb(255 255 255 / 0.28), rgb(0 0 0 / 0.2));
+    --mk-inset-border: 1px solid light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.12));
+    --mk-inset-shadow: inset 0 2px 6px light-dark(rgb(76 52 160 / 0.14), rgb(0 0 0 / 0.4));
+    --mk-inset-radius: 14px;
+
+    --mk-toggle-on: linear-gradient(160deg, #8c69ff, #6e46ff);
+    --mk-toggle-knob: radial-gradient(circle at 35% 30%, #fff, rgb(255 255 255 / 0.85));
+    --mk-toggle-knob-shadow: 0 2px 6px rgb(60 30 160 / 0.35), inset 0 -1px 2px rgb(0 0 0 / 0.08);
+
+    --mk-gl-base: light-dark(#efeafd, #0d0b1e);
+  }
+}
+
+/* Engine plumbing (morphkit/liquid-glass):
+ *   <canvas class="mk-glass-canvas">   one fixed canvas behind the content of the .mk-app root
+ *   <el data-glass><canvas class="mk-glass-surface"> …   each element's own piece of glass
+ * While the engine runs (html.mk-webgl-glass) engine-painted elements become see-through. */
+@layer mk.effects {
+  .mk-glass-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  [data-glass] {
+    position: relative;
+    isolation: isolate;
+  }
+  .mk-glass-surface {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  :root:not(.mk-webgl-glass) .mk-glass-surface {
+    display: none;
+  }
+  :root.mk-webgl-glass [data-morph='liquid']:is(.mk-app, .mk-stage)::after {
+    display: none;
+  }
+  :root.mk-webgl-glass [data-morph='liquid'] [data-glass],
+  :root.mk-webgl-glass [data-morph='liquid'][data-glass] {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  :root.mk-webgl-glass [data-morph='liquid'] .mk-btn--primary[data-glass] {
+    color: #fff;
+  }
+}

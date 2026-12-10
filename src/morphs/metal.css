@@ -1,0 +1,90 @@
+/* 08 · Metallic: machined, brushed metal.
+ * Light: brushed aluminium. Dark: gunmetal titanium.
+ * - anisotropic brushing (horizontal streak texture) under a vertical reflection gradient with
+ *   bright/dark bands, the way a curved metal face reflects the room
+ * - a moving specular hotspot that follows the pointer (--mk-lx/--mk-ly from interact())
+ * - four countersunk screws in the panel corners (radial gradients, zero DOM)
+ * - chamfered edges (1px light top bevel, dark bottom), engraved text
+ * - buttons are polished chrome caps; the primary is anodised (blue in light, gold in dark) */
+@layer mk.morphs {
+  [data-morph='metal'] {
+    --mk-text: light-dark(#23272d, #e9ecf0);
+    --mk-text-2: light-dark(#59616b, #a4adb8);
+    --mk-text-shadow: 0 1px 0 light-dark(rgb(255 255 255 / 0.7), rgb(0 0 0 / 0.85));
+    --mk-accent: light-dark(#2a6fc4, #e2b048);
+    --mk-accent-2: light-dark(#c2410c, #6fb3ff);
+    --mk-on-accent: light-dark(#fff, #2a1d04);
+    --mk-divider: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.08));
+    --mk-font-display: 'DIN Alternate', 'Bahnschrift', 'Eurostile', var(--mk-font);
+    --mk-heading-tracking: 0.02em;
+
+    --mk-page: var(--mk-tex-brushed), linear-gradient(180deg, light-dark(#d6dadf, #2a2e33), light-dark(#bfc4cb, #1a1d21));
+    --mk-radius-l: 12px;
+    --mk-radius-m: 8px;
+
+    --mk-surface-bg:
+      radial-gradient(circle at 14px 14px, light-dark(#5d646d, #0b0c0e) 0 0.8px, light-dark(#f4f6f8, #9aa1aa) 1.2px, light-dark(#a7aeb6, #3a3f45) 4.5px, transparent 5.2px),
+      radial-gradient(circle at calc(100% - 14px) 14px, light-dark(#5d646d, #0b0c0e) 0 0.8px, light-dark(#f4f6f8, #9aa1aa) 1.2px, light-dark(#a7aeb6, #3a3f45) 4.5px, transparent 5.2px),
+      radial-gradient(circle at 14px calc(100% - 14px), light-dark(#5d646d, #0b0c0e) 0 0.8px, light-dark(#f4f6f8, #9aa1aa) 1.2px, light-dark(#a7aeb6, #3a3f45) 4.5px, transparent 5.2px),
+      radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), light-dark(#5d646d, #0b0c0e) 0 0.8px, light-dark(#f4f6f8, #9aa1aa) 1.2px, light-dark(#a7aeb6, #3a3f45) 4.5px, transparent 5.2px),
+      var(--mk-tex-brushed),
+      linear-gradient(180deg, light-dark(#f3f5f7, #4a5058) 0%, light-dark(#d8dce1, #353a40) 38%, light-dark(#e9ecef, #40454c) 55%, light-dark(#c8cdd3, #2b2f34) 100%);
+    --mk-surface-spec: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.12));
+    --mk-surface-border: 1px solid light-dark(#8e959e, #101215);
+    --mk-surface-shadow:
+      inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.16)),
+      inset 0 -1px 0 light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.6)),
+      0 1px 0 light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.04)),
+      0 3px 6px rgb(0 0 0 / 0.25),
+      0 18px 30px -12px rgb(0 0 0 / 0.45);
+    --mk-surface-radius: 12px;
+
+    --mk-card-bg: var(--mk-tex-brushed), linear-gradient(180deg, light-dark(#eef0f3, #3d4248), light-dark(#d6dade, #2f3338));
+    --mk-card-border: 1px solid light-dark(#9aa1aa, #121417);
+    --mk-card-shadow: inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.1)), 0 1px 2px rgb(0 0 0 / 0.25);
+
+    /* polished chrome cap */
+    --mk-raised-bg: linear-gradient(180deg, light-dark(#fdfdfe, #7d848d) 0%, light-dark(#d5d9de, #50565e) 45%, light-dark(#b9bfc6, #3a3f46) 52%, light-dark(#e8ebee, #5a6068) 100%);
+    --mk-raised-spec: rgb(255 255 255 / 0.6);
+    --mk-raised-border: 1px solid light-dark(#7e858e, #0e1013);
+    --mk-raised-shadow:
+      inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.3)),
+      inset 0 -1px 0 light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.4)),
+      0 1px 2px rgb(0 0 0 / 0.4),
+      0 1px 0 light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.04));
+    --mk-raised-shadow-hover:
+      inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.35)),
+      0 3px 6px rgb(0 0 0 / 0.35),
+      0 1px 0 light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.04));
+    --mk-raised-shadow-active:
+      inset 0 2px 5px rgb(0 0 0 / 0.45),
+      0 1px 0 light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.04));
+    --mk-raised-transform-hover: translate(0);
+    --mk-raised-transform-active: translateY(1px);
+    --mk-raised-radius: 8px;
+    --mk-raised-text: light-dark(#23272d, #f2f4f7);
+    --mk-raised-text-shadow: 0 1px 0 light-dark(rgb(255 255 255 / 0.85), rgb(0 0 0 / 0.8));
+
+    /* anodised aluminium */
+    --mk-primary-bg: linear-gradient(180deg, light-dark(#78b4f0, #f6d27a) 0%, light-dark(#3a7fcc, #d7a23a) 46%, light-dark(#2a6ab6, #bd8a26) 53%, light-dark(#4a90dc, #e0b04c) 100%);
+    --mk-primary-texture: var(--mk-tex-brushed);
+    --mk-primary-border: 1px solid light-dark(#1d4f8c, #6e4c0c);
+    --mk-primary-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -1px 0 rgb(0 0 0 / 0.2), 0 1px 2px rgb(0 0 0 / 0.45);
+    --mk-primary-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 3px 6px rgb(0 0 0 / 0.4);
+    --mk-primary-shadow-active: inset 0 2px 6px rgb(0 0 0 / 0.5);
+    --mk-primary-text: light-dark(#fff, #2a1d04);
+    --mk-primary-text-shadow: 0 -1px 0 light-dark(rgb(0 0 0 / 0.35), rgb(255 240 200 / 0.5));
+
+    /* machined recess */
+    --mk-inset-bg: linear-gradient(180deg, light-dark(#b9bec5, #15171a), light-dark(#e3e6e9, #2a2e33) 30%);
+    --mk-inset-border: 1px solid light-dark(#80878f, #08090a);
+    --mk-inset-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35), 0 1px 0 light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.06));
+    --mk-inset-radius: 6px;
+
+    --mk-toggle-on: linear-gradient(180deg, light-dark(#2a6ab6, #bd8a26), light-dark(#5a9ee6, #e9be5c));
+    --mk-toggle-knob: linear-gradient(180deg, #fdfdfe, #c3c8ce 50%, #aeb4bb 52%, #e3e6e9);
+    --mk-toggle-knob-shadow: inset 0 1px 0 #fff, 0 1px 3px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(0 0 0 / 0.3);
+
+    --mk-gl-base: light-dark(#d6dadf, #24282c);
+  }
+}
